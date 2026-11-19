@@ -36,7 +36,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
 
 body {
@@ -98,13 +98,13 @@ p { text-wrap: pretty; }
 }
 .marca { display: flex; align-items: center; gap: 8px; }
 .marca img {
-    height: 42px; width: auto;
+    height: 56px; width: auto;
     filter: brightness(1.45) saturate(1.15)
         drop-shadow(0 0 1px #9ff5c9)
         drop-shadow(0 0 1px #9ff5c9)
         drop-shadow(0 0 6px rgba(159, 245, 201, .55));
 }
-.marca span { font-family: var(--titulo); font-style: italic; font-weight: 800; font-size: 1.6rem; letter-spacing: .01em; }
+.marca span { font-family: var(--titulo); font-style: italic; font-weight: 800; font-size: 1.95rem; letter-spacing: .01em; }
 .menu { display: none; gap: 22px; font-weight: 500; color: var(--tiza-suave); }
 .menu a:hover { color: var(--tiza); }
 .cabecera-acciones { display: flex; align-items: center; gap: 8px; }
@@ -234,9 +234,7 @@ p { text-wrap: pretty; }
 .pie h4 { color: var(--tiza); font-family: var(--titulo); font-size: 1.2rem; margin-bottom: 8px; }
 .pie-columnas a:not(.marca) { display: block; padding: 4px 0; }
 .pie-columnas a:hover { color: var(--tiza); }
-.pie .marca { margin-bottom: 12px; color: var(--tiza); gap: 10px; }
-.pie .marca img { height: 58px; }
-.pie .marca span { font-size: 2.1rem; }
+.pie .marca { margin-bottom: 12px; color: var(--tiza); }
 .pie-final { max-width: 1080px; margin: 30px auto 0; font-size: .85rem; }
 
 /* ===== BOTÓN FLOTANTE WHATSAPP ===== */
