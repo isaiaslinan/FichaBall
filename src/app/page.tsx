@@ -1,13 +1,18 @@
+import Image from "next/image";
+
 const DISTRITOS = ["Barranca", "Supe", "Puerto Supe", "Pativilca", "Paramonga"];
 
 export default function Home() {
   return (
     <main className="flex flex-1 flex-col items-center justify-center px-4 py-16 text-center font-sans">
-      <div className="mb-6 flex h-1.5 w-24 overflow-hidden rounded-full">
-        <span className="flex-1 bg-peru" />
-        <span className="flex-1 bg-white" />
-        <span className="flex-1 bg-peru" />
-      </div>
+      <Image
+        src="/logo.png"
+        alt="Logo de Fuchiball"
+        width={512}
+        height={535}
+        priority
+        className="mb-6 h-auto w-40 sm:w-48"
+      />
       <h1 className="text-5xl font-bold tracking-tight text-brand sm:text-6xl">
         Fuchiball
       </h1>
