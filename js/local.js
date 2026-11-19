@@ -31,6 +31,29 @@ if (local.videos.length) {
         .join(" · ")}</p>`;
 }
 
+// ---------- Favorito (RF-12) ----------
+function pintarFavorito() {
+    const u = usuarioActual();
+    const guardado = !!u && u.favoritos.includes(local.id);
+    $("btn-favorito").setAttribute("aria-pressed", guardado);
+    $("btn-favorito").textContent = guardado ? "♥ Guardado" : "♡ Guardar";
+}
+$("btn-favorito").addEventListener("click", () => {
+    const u = usuarioActual();
+    if (!u) return (location.href = `ingresar.html?volver=${encodeURIComponent(location.pathname.split("/").pop() + location.search)}`);
+    const favoritos = u.favoritos.includes(local.id) ? u.favoritos.filter((id) => id !== local.id) : [...u.favoritos, local.id];
+    actualizarUsuario({ favoritos });
+    pintarFavorito();
+});
+pintarFavorito();
+
+// Con sesión iniciada, el nombre y el celular se llenan solos
+const usuario = usuarioActual();
+if (usuario) {
+    $("r-nombre").value = usuario.nombre;
+    $("r-celular").value = usuario.celular || "";
+}
+
 // ---------- Pestañas de canchas ----------
 function pintarPestanas() {
     $("canchas-pestanas").innerHTML = local.canchas
@@ -179,6 +202,8 @@ $("form-reserva").addEventListener("submit", (e) => {
         total, adelanto, saldo,
         porcentaje: local.adelanto,
         nombre, celular,
+        correo: usuarioActual()?.correo || null,
+        terminos: { version: VERSION_TERMINOS, aceptado: new Date().toISOString() },
         estado: "apartada",
         creada: ahora,
         vence: ahora + PLAZO_APARTADO_MIN * 60 * 1000,

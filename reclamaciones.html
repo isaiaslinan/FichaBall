@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libro de Reclamaciones – Fuchiball</title>
+    <meta name="description" content="Libro de Reclamaciones virtual de Fuchiball.">
+    <meta name="theme-color" content="#082419">
+    <link rel="icon" type="image/png" href="src/app/icon.png">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- ========== CABECERA ========== -->
+    <a href="#contenido-principal" class="saltar">Saltar al contenido</a>
+    <header class="cabecera">
+        <a href="index.html" class="marca">
+            <img src="public/logo.png" alt="Logo de Fuchiball" width="40" height="42">
+            <span>Fuchiball</span>
+        </a>
+        <nav class="menu">
+            <a href="canchas.html">Canchas</a>
+            <a href="retos.html">Retos</a>
+            <a href="eventos.html">Eventos</a>
+            <a href="ayuda.html">Ayuda</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+        <div class="cabecera-acciones">
+            <a href="ingresar.html" class="boton boton-chico">Ingresar</a>
+            <button type="button" class="menu-boton" aria-label="Abrir menú" aria-expanded="false">☰</button>
+        </div>
+    </header>
+
+    <main id="contenido-principal" class="pagina" style="max-width:720px">
+        <h1 class="pagina-titulo">Libro de Reclamaciones</h1>
+        <p class="pagina-sub">[Nombre o razón social] · RUC [completar] · [Domicilio]</p>
+        <p class="aviso aviso-alerta">Borrador. Confirma con un abogado o contador si Fuchiball está obligado a tener Libro de Reclamaciones y cómo debe ser.</p>
+    
+        <form class="formulario" id="form-reclamo" novalidate>
+            <!-- ========== 1. TUS DATOS ========== -->
+            <section class="caja formulario">
+                <h2>1. Tus datos</h2>
+                <label class="campo">Nombre completo
+                    <input type="text" id="l-nombre" name="nombre" autocomplete="name" maxlength="80">
+                </label>
+                <div class="rejilla-2">
+                    <label class="campo">Tipo de documento
+                        <select id="l-tipodoc" name="tipodoc">
+                            <option>DNI</option>
+                            <option>Carné de extranjería</option>
+                            <option>Pasaporte</option>
+                        </select>
+                    </label>
+                    <label class="campo">Número
+                        <input type="text" id="l-doc" name="documento" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="12">
+                    </label>
+                </div>
+                <label class="campo">Domicilio
+                    <input type="text" id="l-domicilio" name="domicilio" autocomplete="street-address" maxlength="120">
+                </label>
+                <div class="rejilla-2">
+                    <label class="campo">Celular
+                        <input type="tel" id="l-celular" name="celular" autocomplete="tel" inputmode="numeric" placeholder="Ej. 941 336 811…">
+                    </label>
+                    <label class="campo">Correo
+                        <input type="email" id="l-correo" name="correo" autocomplete="email" spellcheck="false" placeholder="Ej. tu@correo.com…">
+                    </label>
+                </div>
+            </section>
+    
+            <!-- ========== 2. SERVICIO ========== -->
+            <section class="caja formulario">
+                <h2>2. Servicio contratado</h2>
+                <label class="campo">Código de reserva (si tienes)
+                    <input type="text" id="l-codigo" name="codigo" autocomplete="off" spellcheck="false" placeholder="Ej. FB-7K2QM…" style="text-transform:uppercase">
+                </label>
+                <label class="campo">Monto pagado (S/)
+                    <input type="number" id="l-monto" name="monto" min="0" step="0.01" inputmode="decimal">
+                </label>
+            </section>
+    
+            <!-- ========== 3. DETALLE ========== -->
+            <section class="caja formulario">
+                <h2>3. Detalle</h2>
+                <fieldset class="formulario" style="border:0">
+                    <legend class="campo" style="margin-bottom:6px">Tipo</legend>
+                    <label class="check"><input type="radio" name="tipo" value="Reclamo" checked> <span><strong>Reclamo:</strong> no estás conforme con el servicio que recibiste.</span></label>
+                    <label class="check"><input type="radio" name="tipo" value="Queja"> <span><strong>Queja:</strong> no estás conforme con la atención, sin relación directa con el servicio.</span></label>
+                </fieldset>
+                <label class="campo">Qué pasó
+                    <textarea id="l-detalle" name="detalle" maxlength="1500"></textarea>
+                </label>
+                <label class="campo">Qué pides
+                    <textarea id="l-pedido" name="pedido" maxlength="800" style="min-height:90px"></textarea>
+                </label>
+            </section>
+    
+            <label class="check"><input type="checkbox" id="l-acepto"> Declaro que los datos son reales y acepto la <a href="privacidad.html" target="_blank" style="color:var(--verde)">política de privacidad</a>.</label>
+            <div id="l-error" aria-live="polite"></div>
+            <button class="boton boton-ancho">Enviar reclamo</button>
+        </form>
+    
+        <div class="caja oculto" id="l-constancia" aria-live="polite"></div>
+    </main>
+
+
+    <!-- ========== PIE DE PÁGINA ========== -->
+    <footer class="pie">
+        <div class="pie-columnas">
+            <div>
+                <a href="index.html" class="marca">
+                    <img src="public/logo.png" alt="" width="40" height="42" loading="lazy">
+                    <span>Fuchiball</span>
+                </a>
+                <p>Busca, reserva y reta en las canchas de tu preferencia.</p>
+            </div>
+            <div>
+                <h4>Fuchiball</h4>
+                <a href="ayuda.html">Preguntas frecuentes</a>
+                <a href="contacto.html">Contacto</a>
+                <a href="contacto.html?tipo=local">Publica tu local</a>
+                <a href="reserva.html">Ver mi reserva</a>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <a href="terminos.html">Términos y condiciones</a>
+                <a href="privacidad.html">Política de privacidad</a>
+                <a href="reclamaciones.html">📕 Libro de Reclamaciones</a>
+            </div>
+        </div>
+        <p class="pie-final">© 2026 Fuchiball · Barranca, Perú</p>
+    </footer>
+
+    <a href="https://wa.me/51941336811" class="whatsapp" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">💬</a>
+
+    <script src="js/datos.js"></script>
+    <script src="js/comun.js"></script>
+    <script src="js/datos.js"></script>
+    <script src="js/comun.js"></script>
+    <script>
+        // Libro de Reclamaciones virtual (RF-72). Maqueta: la hoja se guarda en este navegador.
+        const $ = (id) => document.getElementById(id);
+    
+        $("form-reclamo").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const error = (msg, campo) => {
+                $("l-error").innerHTML = `<p class="aviso aviso-error">${msg}</p>`;
+                $(campo).focus();
+            };
+            const correo = $("l-correo").value.trim();
+            const celular = $("l-celular").value.trim();
+    
+            if ($("l-nombre").value.trim().split(/\s+/).length < 2) return error("Escribe tu nombre y apellido.", "l-nombre");
+            if ($("l-doc").value.trim().length < 8) return error("Escribe tu número de documento.", "l-doc");
+            if ($("l-domicilio").value.trim().length < 5) return error("Escribe tu domicilio.", "l-domicilio");
+            if (!correo && !celular) return error("Deja tu correo o celular para enviarte la respuesta.", "l-correo");
+            if ($("l-detalle").value.trim().length < 10) return error("Cuenta qué pasó.", "l-detalle");
+            if ($("l-pedido").value.trim().length < 5) return error("Escribe qué pides para resolverlo.", "l-pedido");
+            if (!$("l-acepto").checked) return error("Marca la casilla de declaración.", "l-acepto");
+    
+            const hojas = leerJSON("fuchiball_reclamos", []);
+            const numero = `${new Date().getFullYear()}-${String(hojas.length + 1).padStart(5, "0")}`;
+            const tipo = document.querySelector("input[name=tipo]:checked").value;
+            hojas.push({
+                numero, tipo, fecha: new Date().toISOString(),
+                nombre: $("l-nombre").value.trim(), tipodoc: $("l-tipodoc").value, documento: $("l-doc").value.trim(),
+                domicilio: $("l-domicilio").value.trim(), celular, correo,
+                codigo: $("l-codigo").value.trim().toUpperCase(), monto: Number($("l-monto").value) || 0,
+                detalle: $("l-detalle").value.trim(), pedido: $("l-pedido").value.trim(), estado: "nuevo",
+            });
+            guardarJSON("fuchiball_reclamos", hojas);
+    
+            $("form-reclamo").classList.add("oculto");
+            $("l-constancia").classList.remove("oculto");
+            $("l-constancia").innerHTML = `
+                <h2>${tipo} registrado</h2>
+                <p class="texto-suave">Hoja de reclamación</p>
+                <p class="codigo">N.° ${numero}</p>
+                <p class="texto-suave">Fecha: ${new Intl.DateTimeFormat("es-PE", { dateStyle: "long", timeStyle: "short" }).format(new Date())}</p>
+                <p style="margin-top:12px">Te responderemos en un plazo máximo de 15 días hábiles${correo ? ` a ${esc(correo)}` : ""}. Guarda este número.</p>
+                <div class="acciones"><button type="button" class="boton" onclick="print()">Imprimir constancia</button><a class="boton boton-borde" href="index.html">Volver al inicio</a></div>`;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi cuenta – Fuchiball</title>
+    <meta name="description" content="Tus reservas, canchas favoritas e intereses para alertas en Fuchiball.">
+    <meta name="theme-color" content="#082419">
+    <link rel="icon" type="image/png" href="src/app/icon.png">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- ========== CABECERA ========== -->
+    <a href="#contenido-principal" class="saltar">Saltar al contenido</a>
+    <header class="cabecera">
+        <a href="index.html" class="marca">
+            <img src="public/logo.png" alt="Logo de Fuchiball" width="40" height="42">
+            <span>Fuchiball</span>
+        </a>
+        <nav class="menu">
+            <a href="canchas.html">Canchas</a>
+            <a href="retos.html">Retos</a>
+            <a href="eventos.html">Eventos</a>
+            <a href="ayuda.html">Ayuda</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+        <div class="cabecera-acciones">
+            <a href="ingresar.html" class="boton boton-chico">Ingresar</a>
+            <button type="button" class="menu-boton" aria-label="Abrir menú" aria-expanded="false">☰</button>
+        </div>
+    </header>
+
+    <main id="contenido-principal" class="pagina" style="max-width:820px">
+        <h1 class="pagina-titulo" id="saludo">Mi cuenta</h1>
+        <p class="pagina-sub">Tus reservas, canchas favoritas y alertas.</p>
+        <div id="bienvenida" aria-live="polite"></div>
+    
+        <!-- ========== MIS DATOS ========== -->
+        <section class="caja">
+            <h2>Mis datos</h2>
+            <div id="mis-datos"></div>
+        </section>
+    
+        <!-- ========== MIS RESERVAS ========== -->
+        <section class="caja">
+            <h2>Mis reservas</h2>
+            <div id="mis-reservas"></div>
+        </section>
+    
+        <!-- ========== FAVORITOS ========== -->
+        <section class="caja">
+            <h2>Canchas favoritas</h2>
+            <div class="tarjetas" id="mis-favoritos" style="margin-bottom:0"></div>
+        </section>
+    
+        <!-- ========== INTERESES PARA ALERTAS ========== -->
+        <section class="caja">
+            <h2>Alertas de campeonatos y retos</h2>
+            <p class="texto-suave">Te avisamos cuando un local publique un campeonato, o un equipo un reto, que coincida con lo que elijas aquí.</p>
+            <div class="intereses" id="mis-intereses"></div>
+            <form class="filtros" id="form-interes" style="margin-top:12px">
+                <label class="campo">Distrito
+                    <select id="in-distrito"></select>
+                </label>
+                <label class="campo">Deporte
+                    <select id="in-deporte"></select>
+                </label>
+                <label class="campo">Categoría
+                    <select id="in-categoria"></select>
+                </label>
+                <div class="campo" style="justify-content:flex-end">
+                    <button class="boton">Agregar alerta</button>
+                </div>
+            </form>
+        </section>
+    
+        <!-- ========== NOTIFICACIONES ========== -->
+        <section class="caja">
+            <h2>Notificaciones</h2>
+            <p class="texto-suave">No tienes notificaciones nuevas. Aquí verás tus confirmaciones de reserva y los campeonatos que coincidan con tus alertas.</p>
+        </section>
+    
+        <div class="acciones" style="margin-top:20px">
+            <button type="button" class="boton boton-borde" id="btn-salir">Cerrar sesión</button>
+        </div>
+    </main>
+
+
+    <!-- ========== PIE DE PÁGINA ========== -->
+    <footer class="pie">
+        <div class="pie-columnas">
+            <div>
+                <a href="index.html" class="marca">
+                    <img src="public/logo.png" alt="" width="40" height="42" loading="lazy">
+                    <span>Fuchiball</span>
+                </a>
+                <p>Busca, reserva y reta en las canchas de tu preferencia.</p>
+            </div>
+            <div>
+                <h4>Fuchiball</h4>
+                <a href="ayuda.html">Preguntas frecuentes</a>
+                <a href="contacto.html">Contacto</a>
+                <a href="contacto.html?tipo=local">Publica tu local</a>
+                <a href="reserva.html">Ver mi reserva</a>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <a href="terminos.html">Términos y condiciones</a>
+                <a href="privacidad.html">Política de privacidad</a>
+                <a href="reclamaciones.html">📕 Libro de Reclamaciones</a>
+            </div>
+        </div>
+        <p class="pie-final">© 2026 Fuchiball · Barranca, Perú</p>
+    </footer>
+
+    <a href="https://wa.me/51941336811" class="whatsapp" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">💬</a>
+
+    <script src="js/datos.js"></script>
+    <script src="js/comun.js"></script>
+    <script src="js/datos.js"></script>
+    <script src="js/comun.js"></script>
+    <script src="js/cuenta.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" fill="none" stroke="#f2f5ee" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Señor de Sipán en líneas, estilo tribal moche (marca de agua de la portada) -->
+
+  <!-- Tocado en media luna con rayos -->
+  <path d="M70 150 A130 130 0 0 1 330 150 L300 150 A100 100 0 0 0 100 150 Z"/>
+  <path d="M286.6 100 L312.6 85 M250 63.4 L265 37.4 M200 50 L200 20 M150 63.4 L135 37.4 M113.4 100 L87.4 85"/>
+  <path d="M200 20 L188 6 L200 -2 L212 6 Z"/>
+  <circle cx="200" cy="112" r="22"/>
+  <circle cx="200" cy="112" r="9"/>
+
+  <!-- Vincha con zigzag -->
+  <rect x="120" y="150" width="160" height="24"/>
+  <polyline points="120,174 140,150 160,174 180,150 200,174 220,150 240,174 260,150 280,174"/>
+
+  <!-- Rostro -->
+  <path d="M130 174 L130 250 Q130 300 200 310 Q270 300 270 250 L270 174"/>
+  <path d="M150 220 Q165 207 182 220 Q165 231 150 220 Z"/>
+  <path d="M218 220 Q235 207 250 220 Q235 231 218 220 Z"/>
+  <circle cx="166" cy="219.5" r="4" fill="#f2f5ee"/>
+  <circle cx="234" cy="219.5" r="4" fill="#f2f5ee"/>
+  <path d="M146 204 L184 200 M216 200 L254 204"/>
+  <path d="M200 228 L191 263 L209 263"/>
+  <path d="M176 282 L224 282 M184 282 L188 291 L192 282 M208 282 L212 291 L216 282"/>
+
+  <!-- Orejeras -->
+  <circle cx="106" cy="226" r="28"/>
+  <circle cx="106" cy="226" r="15"/>
+  <circle cx="106" cy="226" r="5"/>
+  <circle cx="294" cy="226" r="28"/>
+  <circle cx="294" cy="226" r="15"/>
+  <circle cx="294" cy="226" r="5"/>
+
+  <!-- Collar de maníes -->
+  <g>
+    <ellipse cx="110" cy="332" rx="9" ry="14" transform="rotate(-38 110 332)"/>
+    <ellipse cx="132.5" cy="344" rx="9" ry="14" transform="rotate(-28 132.5 344)"/>
+    <ellipse cx="155" cy="353" rx="9" ry="14" transform="rotate(-18 155 353)"/>
+    <ellipse cx="177.5" cy="358" rx="9" ry="14" transform="rotate(-8 177.5 358)"/>
+    <ellipse cx="200" cy="360" rx="9" ry="14"/>
+    <ellipse cx="222.5" cy="358" rx="9" ry="14" transform="rotate(8 222.5 358)"/>
+    <ellipse cx="245" cy="353" rx="9" ry="14" transform="rotate(18 245 353)"/>
+    <ellipse cx="267.5" cy="344" rx="9" ry="14" transform="rotate(28 267.5 344)"/>
+    <ellipse cx="290" cy="332" rx="9" ry="14" transform="rotate(38 290 332)"/>
+  </g>
+
+  <!-- Pectoral con escalonado andino -->
+  <path d="M140 384 L260 384 L240 444 L160 444 Z"/>
+  <polyline points="162,428 176,428 176,414 190,414 190,400 210,400 210,414 224,414 224,428 238,428"/>
+
+  <!-- Hombros -->
+  <path d="M56 476 Q76 386 140 376 M344 476 Q324 386 260 376"/>
+</svg>

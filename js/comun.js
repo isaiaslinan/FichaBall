@@ -242,8 +242,79 @@ function tarjetaEvento(ev) {
         </article>`;
 }
 
-// ---------- Menú del celular ----------
+// ---------- Cuentas (maqueta: se guardan en este navegador) ----------
+// En la versión real esto lo hace Supabase Auth, con contraseñas cifradas en el servidor (RNF-03).
+const EDAD_MINIMA = 18;            // RN-59
+const VERSION_TERMINOS = "2026-11"; // RN-45: se guarda qué versión aceptó cada persona
+
+function leerJSON(clave, vacio) {
+    try {
+        return JSON.parse(localStorage.getItem(clave)) ?? vacio;
+    } catch {
+        return vacio;
+    }
+}
+
+function guardarJSON(clave, valor) {
+    try {
+        localStorage.setItem(clave, JSON.stringify(valor));
+    } catch {
+        /* sin almacenamiento */
+    }
+}
+
+const leerUsuarios = () => leerJSON("fuchiball_usuarios", []);
+const guardarUsuarios = (lista) => guardarJSON("fuchiball_usuarios", lista);
+
+function usuarioActual() {
+    const correo = leerJSON("fuchiball_sesion", null);
+    return correo ? leerUsuarios().find((u) => u.correo === correo) || null : null;
+}
+
+function iniciarSesion(correo) {
+    guardarJSON("fuchiball_sesion", correo);
+}
+
+function cerrarSesion() {
+    try { localStorage.removeItem("fuchiball_sesion"); } catch { /* sin almacenamiento */ }
+}
+
+function actualizarUsuario(cambios) {
+    const lista = leerUsuarios();
+    const u = lista.find((x) => x.correo === usuarioActual()?.correo);
+    if (!u) return;
+    Object.assign(u, cambios);
+    guardarUsuarios(lista);
+}
+
+function edadDesde(fechaNacimiento) {
+    const nac = desdeISO(fechaNacimiento);
+    const hoy = new Date();
+    let edad = hoy.getFullYear() - nac.getFullYear();
+    if (hoy.getMonth() < nac.getMonth() || (hoy.getMonth() === nac.getMonth() && hoy.getDate() < nac.getDate())) edad--;
+    return edad;
+}
+
+// Huella de la contraseña para no guardarla tal cual (solo para la maqueta)
+async function huellaClave(texto) {
+    if (window.crypto?.subtle) {
+        const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
+        return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+    let h = 2166136261;
+    for (const c of texto) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+    return "fnv-" + h;
+}
+
+// ---------- Menú del celular y botón de cuenta ----------
 document.addEventListener("DOMContentLoaded", () => {
+    // Si hay sesión, "Ingresar" pasa a ser "Mi cuenta"
+    const u = usuarioActual();
+    document.querySelectorAll(".cabecera-acciones .boton").forEach((b) => {
+        b.href = u ? "cuenta.html" : "ingresar.html";
+        b.textContent = u ? `Hola, ${u.nombre.split(" ")[0]}` : "Ingresar";
+    });
+
     const boton = document.querySelector(".menu-boton");
     const menu = document.querySelector(".menu");
     if (boton && menu) {
