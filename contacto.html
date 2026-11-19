@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto – Fuchiball</title>
+    <meta name="theme-color" content="#0b6b45">
+    <link rel="icon" type="image/png" href="src/app/icon.png">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- ========== CABECERA ========== -->
+    <header class="cabecera">
+        <a href="index.html" class="marca">
+            <img src="public/logo.png" alt="Logo de Fuchiball">
+            <span>Fuchiball</span>
+        </a>
+        <nav class="menu">
+            <a href="canchas.html">Canchas</a>
+            <a href="retos.html">Retos</a>
+            <a href="eventos.html">Eventos</a>
+            <a href="ayuda.html">Ayuda</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+        <div class="cabecera-acciones">
+            <a href="#" class="boton boton-chico">Ingresar</a>
+            <button type="button" class="menu-boton" aria-label="Abrir menú" aria-expanded="false">☰</button>
+        </div>
+    </header>
+
+    <main class="pagina" style="max-width:600px">
+        <h1 class="pagina-titulo">Contáctanos</h1>
+        <p class="pagina-sub">Dudas, sugerencias, publicar tu local o auspicios. Te respondemos por correo o WhatsApp.</p>
+
+        <form class="caja formulario" id="form-contacto" novalidate>
+            <label class="campo">Tu nombre
+                <input type="text" id="c-nombre" maxlength="60" autocomplete="name">
+            </label>
+            <div class="rejilla-2">
+                <label class="campo">Correo
+                    <input type="email" id="c-correo" autocomplete="email">
+                </label>
+                <label class="campo">Celular
+                    <input type="tel" id="c-celular" inputmode="numeric" autocomplete="tel" placeholder="9XX XXX XXX">
+                </label>
+            </div>
+            <p class="texto-suave" style="font-size:.8rem;margin-top:-6px">Deja al menos uno: correo o celular.</p>
+            <label class="campo">Tipo de consulta
+                <select id="c-tipo">
+                    <option value="duda">Duda</option>
+                    <option value="sugerencia">Sugerencia</option>
+                    <option value="local">Quiero publicar mi local</option>
+                    <option value="auspicio">Auspicios</option>
+                    <option value="otro">Otro</option>
+                </select>
+            </label>
+            <label class="campo">Mensaje
+                <textarea id="c-mensaje" maxlength="1000"></textarea>
+                <span id="c-contador" style="text-align:right;font-size:.8rem">0 / 1000</span>
+            </label>
+            <label class="check"><input type="checkbox" id="c-robot"> No soy un robot</label>
+            <div id="c-error"></div>
+            <button class="boton boton-ancho">Enviar mensaje</button>
+        </form>
+
+        <div class="caja oculto" id="c-gracias" style="text-align:center">
+            <p style="font-size:2.5rem">✅</p>
+            <h2>¡Mensaje enviado!</h2>
+            <p class="texto-suave">Gracias por escribirnos. Te responderemos pronto.</p>
+            <a href="index.html" class="boton" style="margin-top:14px">Volver al inicio</a>
+        </div>
+    </main>
+
+    <!-- ========== PIE DE PÁGINA ========== -->
+    <footer class="pie">
+        <div class="pie-columnas">
+            <div>
+                <a href="index.html" class="marca">
+                    <img src="public/logo.png" alt="">
+                    <span>Fuchiball</span>
+                </a>
+                <p>Busca, reserva y reta en las canchas de tu preferencia.</p>
+            </div>
+            <div>
+                <h4>Fuchiball</h4>
+                <a href="ayuda.html">Preguntas frecuentes</a>
+                <a href="contacto.html">Contacto</a>
+                <a href="contacto.html?tipo=local">Publica tu local</a>
+                <a href="reserva.html">Ver mi reserva</a>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <a href="#">Términos y condiciones</a>
+                <a href="#">Política de privacidad</a>
+                <a href="#">Libro de Reclamaciones</a>
+            </div>
+        </div>
+        <p class="pie-final">© 2026 Fuchiball · Barranca, Perú</p>
+    </footer>
+
+    <a href="https://wa.me/51941336811" class="whatsapp" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">💬</a>
+
+    <script src="js/datos.js"></script>
+    <script src="js/comun.js"></script>
+    <script>
+        // Formulario de contacto (RF-94, RN-66). Por ahora el mensaje no se envía a ningún lado:
+        // cuando exista la base de datos llegará a la bandeja del admin y a su correo.
+        const $ = (id) => document.getElementById(id);
+        const MAX_MENSAJES_DIA = 3;
+
+        const tipo = new URLSearchParams(location.search).get("tipo");
+        if (tipo) $("c-tipo").value = tipo;
+
+        $("c-mensaje").addEventListener("input", () => {
+            $("c-contador").textContent = `${$("c-mensaje").value.length} / 1000`;
+        });
+
+        function enviadosHoy() {
+            try {
+                const datos = JSON.parse(localStorage.getItem("fuchiball_contacto") || "{}");
+                return datos.fecha === hoyISO() ? datos.cantidad : 0;
+            } catch { return 0; }
+        }
+
+        $("form-contacto").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const error = (msg) => ($("c-error").innerHTML = `<p class="aviso aviso-error">${msg}</p>`);
+            const correo = $("c-correo").value.trim();
+            const celular = $("c-celular").value.trim();
+
+            if ($("c-nombre").value.trim().length < 2) return error("Escribe tu nombre.");
+            if (!correo && !celular) return error("Deja tu correo o tu celular para poder responderte.");
+            if (correo && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) return error("Revisa tu correo.");
+            if (celular && !normalizarCelular(celular)) return error("Escribe un celular de 9 dígitos que empiece con 9.");
+            if ($("c-mensaje").value.trim().length < 5) return error("Escribe tu mensaje.");
+            if (!$("c-robot").checked) return error("Marca la casilla \"No soy un robot\".");
+            if (enviadosHoy() >= MAX_MENSAJES_DIA) return error("Ya enviaste 3 mensajes hoy. Intenta mañana o escríbenos por WhatsApp.");
+
+            try {
+                localStorage.setItem("fuchiball_contacto", JSON.stringify({ fecha: hoyISO(), cantidad: enviadosHoy() + 1 }));
+            } catch { /* sin almacenamiento: no se cuenta el límite */ }
+            $("form-contacto").classList.add("oculto");
+            $("c-gracias").classList.remove("oculto");
+        });
+    </script>
+</body>
+</html>

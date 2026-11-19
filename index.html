@@ -18,26 +18,31 @@
             <span>Fuchiball</span>
         </a>
         <nav class="menu">
-            <a href="#canchas">Canchas</a>
-            <a href="#retos">Retos</a>
-            <a href="#eventos">Eventos</a>
-            <a href="#contacto">Contacto</a>
+            <a href="canchas.html">Canchas</a>
+            <a href="retos.html">Retos</a>
+            <a href="eventos.html">Eventos</a>
+            <a href="ayuda.html">Ayuda</a>
+            <a href="contacto.html">Contacto</a>
         </nav>
-        <a href="#" class="boton boton-chico">Ingresar</a>
+        <div class="cabecera-acciones">
+            <a href="#" class="boton boton-chico">Ingresar</a>
+            <button type="button" class="menu-boton" aria-label="Abrir menú" aria-expanded="false">☰</button>
+        </div>
     </header>
 
     <main>
 
         <!-- ========== PORTADA CON BUSCADOR ========== -->
         <section class="portada">
+          <div class="portada-interior">
             <h1>Encuentra tu cancha y juega hoy</h1>
             <p class="subtitulo">Mira precios, fotos y horarios libres de las canchas de la provincia de Barranca. Reserva en segundos y paga con Yape.</p>
 
-            <form class="buscador" onsubmit="return false;">
+            <form class="buscador" action="canchas.html" method="get">
                 <label>
                     Distrito
-                    <select>
-                        <option>Todos</option>
+                    <select name="distrito">
+                        <option value="">Todos</option>
                         <option>Barranca</option>
                         <option>Supe</option>
                         <option>Puerto Supe</option>
@@ -47,7 +52,8 @@
                 </label>
                 <label>
                     Deporte
-                    <select>
+                    <select name="deporte">
+                        <option value="">Todos</option>
                         <option>Fútbol</option>
                         <option>Vóley</option>
                         <option>Básquet</option>
@@ -55,19 +61,39 @@
                 </label>
                 <label>
                     Fecha
-                    <input type="date">
+                    <input type="date" name="fecha" id="buscador-fecha">
                 </label>
                 <label>
                     Hora
-                    <input type="time" step="3600" value="20:00">
+                    <select name="hora">
+                        <option value="">Cualquiera</option>
+                        <option value="8">8:00 a. m.</option>
+                        <option value="10">10:00 a. m.</option>
+                        <option value="12">12:00 p. m.</option>
+                        <option value="14">2:00 p. m.</option>
+                        <option value="16">4:00 p. m.</option>
+                        <option value="18">6:00 p. m.</option>
+                        <option value="19">7:00 p. m.</option>
+                        <option value="20" selected>8:00 p. m.</option>
+                        <option value="21">9:00 p. m.</option>
+                        <option value="22">10:00 p. m.</option>
+                    </select>
                 </label>
                 <button type="submit" class="boton">Buscar canchas</button>
             </form>
 
             <div class="atajos">
-                <a href="#" class="atajo">⚡ Libre ahora</a>
-                <a href="#" class="atajo">🌙 Hoy en la noche</a>
+                <a href="canchas.html?atajo=ahora" class="atajo">⚡ Libre ahora</a>
+                <a href="canchas.html?atajo=noche" class="atajo">🌙 Hoy en la noche</a>
             </div>
+          </div>
+        </section>
+
+        <!-- ========== CANCHAS DESTACADAS (se llenan solas desde js/datos.js) ========== -->
+        <section class="seccion">
+            <h2>Canchas destacadas</h2>
+            <div class="tarjetas" id="destacadas"></div>
+            <a href="canchas.html" class="boton boton-borde">Ver todas las canchas</a>
         </section>
 
         <!-- ========== CÓMO FUNCIONA ========== -->
@@ -96,14 +122,15 @@
         <section class="seccion destacada" id="retos">
             <h2>¿Buscas rival?</h2>
             <p>Publica un reto con tu equipo de fútbol o vóley, elige fecha, hora y distrito, y espera que otro equipo lo acepte. Varones, mujeres, mixto (vóley) y gay.</p>
-            <a href="#" class="boton">Ver retos abiertos</a>
+            <a href="retos.html" class="boton">Ver retos abiertos</a>
         </section>
 
-        <!-- ========== EVENTOS ========== -->
+        <!-- ========== EVENTOS (los próximos se llenan solos desde js/datos.js) ========== -->
         <section class="seccion" id="eventos">
             <h2>Campeonatos y eventos</h2>
             <p>Los locales publican sus campeonatos aquí. Crea tu cuenta y te avisamos cuando haya uno en tu distrito y deporte.</p>
-            <a href="#" class="boton boton-borde">Crear mi cuenta</a>
+            <div class="lista-eventos" id="proximos-eventos"></div>
+            <a href="eventos.html" class="boton boton-borde">Ver todos los eventos</a>
         </section>
 
         <!-- ========== DISTRITOS ========== -->
@@ -122,26 +149,27 @@
         <section class="seccion duenos">
             <h2>¿Tienes una cancha?</h2>
             <p>Publica tu local gratis durante el lanzamiento. Recibe reservas, cobra con tu propio Yape y olvídate de contestar WhatsApp todo el día.</p>
-            <a href="#contacto" class="boton">Quiero publicar mi local</a>
+            <a href="contacto.html?tipo=local" class="boton">Quiero publicar mi local</a>
         </section>
 
     </main>
 
     <!-- ========== PIE DE PÁGINA ========== -->
-    <footer class="pie" id="contacto">
+    <footer class="pie">
         <div class="pie-columnas">
             <div>
                 <a href="index.html" class="marca">
                     <img src="public/logo.png" alt="">
                     <span>Fuchiball</span>
                 </a>
-                <p>Busca, reserva y reta en las canchas de la provincia de Barranca.</p>
+                <p>Busca, reserva y reta en las canchas de tu preferencia.</p>
             </div>
             <div>
                 <h4>Fuchiball</h4>
-                <a href="#">Preguntas frecuentes</a>
-                <a href="#">Contacto</a>
-                <a href="#">Publica tu local</a>
+                <a href="ayuda.html">Preguntas frecuentes</a>
+                <a href="contacto.html">Contacto</a>
+                <a href="contacto.html?tipo=local">Publica tu local</a>
+                <a href="reserva.html">Ver mi reserva</a>
             </div>
             <div>
                 <h4>Legal</h4>
@@ -153,8 +181,12 @@
         <p class="pie-final">© 2026 Fuchiball · Barranca, Perú</p>
     </footer>
 
-    <!-- Botón flotante de WhatsApp de soporte (cambia el número 51999999999 por el real) -->
-    <a href="https://wa.me/51999999999" class="whatsapp" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">💬</a>
+    <!-- Botón flotante de WhatsApp de soporte: +51 941 336 811 (en el enlace va sin + ni espacios) -->
+    <a href="https://wa.me/51941336811" class="whatsapp" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">💬</a>
+
+    <script src="js/datos.js"></script>
+    <script src="js/comun.js"></script>
+    <script src="js/inicio.js"></script>
 
 </body>
 </html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayuda – Fuchiball</title>
+    <meta name="description" content="Preguntas frecuentes de Fuchiball: cómo pagar con Yape, qué pasa si el dueño no confirma y cómo funcionan los retos.">
+    <meta name="theme-color" content="#0b6b45">
+    <link rel="icon" type="image/png" href="src/app/icon.png">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- ========== CABECERA ========== -->
+    <header class="cabecera">
+        <a href="index.html" class="marca">
+            <img src="public/logo.png" alt="Logo de Fuchiball">
+            <span>Fuchiball</span>
+        </a>
+        <nav class="menu">
+            <a href="canchas.html">Canchas</a>
+            <a href="retos.html">Retos</a>
+            <a href="eventos.html">Eventos</a>
+            <a href="ayuda.html">Ayuda</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+        <div class="cabecera-acciones">
+            <a href="#" class="boton boton-chico">Ingresar</a>
+            <button type="button" class="menu-boton" aria-label="Abrir menú" aria-expanded="false">☰</button>
+        </div>
+    </header>
+
+    <main class="pagina" style="max-width:760px">
+        <h1 class="pagina-titulo">Preguntas frecuentes</h1>
+        <p class="pagina-sub">¿No encuentras tu respuesta? Escríbenos por WhatsApp con el botón verde.</p>
+
+        <!-- ========== PREGUNTAS (agrega más copiando un bloque <details>) ========== -->
+        <div class="preguntas">
+            <details open>
+                <summary>¿Cómo reservo una cancha?</summary>
+                <p>Busca la cancha, elige el día y una o más horas seguidas (máximo 3), escribe tu nombre y celular y toca "Apartar y pagar". No necesitas crear cuenta.</p>
+            </details>
+            <details>
+                <summary>¿Cómo pago con Yape?</summary>
+                <ul>
+                    <li>Al apartar te mostramos el QR y el número Yape del local y el monto exacto.</li>
+                    <li>Yapea desde tu app y toma una captura del comprobante.</li>
+                    <li>Súbela en Fuchiball junto con el número de operación que aparece en tu Yape.</li>
+                </ul>
+                <p>El dinero va directo al dueño del local. Fuchiball no recibe ni guarda tu dinero.</p>
+            </details>
+            <details>
+                <summary>¿Qué pasa si no pago en 15 minutos?</summary>
+                <p>Tu hora se libera sola para que otra persona pueda reservarla. Puedes volver a reservarla si sigue libre.</p>
+            </details>
+            <details>
+                <summary>¿Qué pasa si el dueño no confirma?</summary>
+                <p>Tu reserva queda "pendiente" mientras el dueño revisa su Yape. Puedes escribirle por WhatsApp desde la página de tu reserva. Si llega la hora del partido sin respuesta, la reserva vence.</p>
+            </details>
+            <details>
+                <summary>¿Qué es el adelanto?</summary>
+                <p>Algunos locales piden pagar solo una parte por Yape (por ejemplo 50 %). El resto lo pagas en el local el día del partido. Siempre te mostramos cuánto pagas ahora y cuánto después.</p>
+            </details>
+            <details>
+                <summary>¿Puedo cancelar mi reserva?</summary>
+                <p>Cada local tiene su propia política de cancelación y devolución, y la ves en su ficha antes de pagar. La devolución la hace el dueño directamente.</p>
+            </details>
+            <details>
+                <summary>¿Cómo funcionan los retos?</summary>
+                <ul>
+                    <li>Crea tu cuenta y tu equipo, y publica un reto con fecha, hora, distrito y formato.</li>
+                    <li>Cuando otro equipo lo acepta, tienes 60 minutos para reservar la cancha (y nunca menos de 2 horas antes del partido).</li>
+                    <li>Si no reservas a tiempo, el reto se cancela solo.</li>
+                    <li>La apuesta es solo informativa: Fuchiball no la cobra ni la garantiza.</li>
+                </ul>
+            </details>
+            <details>
+                <summary>¿Qué categorías hay?</summary>
+                <p>Fútbol: varones, mujeres y gay. Vóley: varones, mujeres, mixto y gay. Básquet: varones y mujeres. La categoría gay es abierta: nadie tiene que declarar nada.</p>
+            </details>
+            <details>
+                <summary>Tengo una cancha, ¿cómo la publico?</summary>
+                <p>Escríbenos desde <a href="contacto.html?tipo=local" style="color:var(--verde)">Contacto</a> eligiendo "Quiero publicar mi local". Durante el lanzamiento es gratis.</p>
+            </details>
+        </div>
+    </main>
+
+    <!-- ========== PIE DE PÁGINA ========== -->
+    <footer class="pie">
+        <div class="pie-columnas">
+            <div>
+                <a href="index.html" class="marca">
+                    <img src="public/logo.png" alt="">
+                    <span>Fuchiball</span>
+                </a>
+                <p>Busca, reserva y reta en las canchas de tu preferencia.</p>
+            </div>
+            <div>
+                <h4>Fuchiball</h4>
+                <a href="ayuda.html">Preguntas frecuentes</a>
+                <a href="contacto.html">Contacto</a>
+                <a href="contacto.html?tipo=local">Publica tu local</a>
+                <a href="reserva.html">Ver mi reserva</a>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <a href="#">Términos y condiciones</a>
+                <a href="#">Política de privacidad</a>
+                <a href="#">Libro de Reclamaciones</a>
+            </div>
+        </div>
+        <p class="pie-final">© 2026 Fuchiball · Barranca, Perú</p>
+    </footer>
+
+    <a href="https://wa.me/51941336811" class="whatsapp" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">💬</a>
+
+    <script src="js/datos.js"></script>
+    <script src="js/comun.js"></script>
+</body>
+</html>

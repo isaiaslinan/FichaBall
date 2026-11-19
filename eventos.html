@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campeonatos y eventos – Fuchiball</title>
+    <meta name="description" content="Campeonatos de fútbol, vóley y básquet en Barranca, Supe, Puerto Supe, Pativilca y Paramonga.">
+    <meta name="theme-color" content="#0b6b45">
+    <link rel="icon" type="image/png" href="src/app/icon.png">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- ========== CABECERA ========== -->
+    <header class="cabecera">
+        <a href="index.html" class="marca">
+            <img src="public/logo.png" alt="Logo de Fuchiball">
+            <span>Fuchiball</span>
+        </a>
+        <nav class="menu">
+            <a href="canchas.html">Canchas</a>
+            <a href="retos.html">Retos</a>
+            <a href="eventos.html">Eventos</a>
+            <a href="ayuda.html">Ayuda</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+        <div class="cabecera-acciones">
+            <a href="#" class="boton boton-chico">Ingresar</a>
+            <button type="button" class="menu-boton" aria-label="Abrir menú" aria-expanded="false">☰</button>
+        </div>
+    </header>
+
+    <main class="pagina">
+        <h1 class="pagina-titulo">Campeonatos y eventos</h1>
+        <p class="pagina-sub">Lo que publican los locales de la provincia. Crea tu cuenta y te avisamos de los nuevos.</p>
+
+        <form class="caja" id="filtros">
+            <div class="filtros">
+                <label class="campo">Distrito
+                    <select id="f-distrito"><option value="">Todos</option></select>
+                </label>
+                <label class="campo">Deporte
+                    <select id="f-deporte"><option value="">Todos</option></select>
+                </label>
+                <label class="campo">Categoría
+                    <select id="f-categoria"><option value="">Todas</option></select>
+                </label>
+            </div>
+        </form>
+
+        <div class="barra-resultados"><strong id="contador-resultados"></strong></div>
+        <div class="lista-eventos" id="resultados"></div>
+    </main>
+
+    <!-- ========== PIE DE PÁGINA ========== -->
+    <footer class="pie">
+        <div class="pie-columnas">
+            <div>
+                <a href="index.html" class="marca">
+                    <img src="public/logo.png" alt="">
+                    <span>Fuchiball</span>
+                </a>
+                <p>Busca, reserva y reta en las canchas de tu preferencia.</p>
+            </div>
+            <div>
+                <h4>Fuchiball</h4>
+                <a href="ayuda.html">Preguntas frecuentes</a>
+                <a href="contacto.html">Contacto</a>
+                <a href="contacto.html?tipo=local">Publica tu local</a>
+                <a href="reserva.html">Ver mi reserva</a>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <a href="#">Términos y condiciones</a>
+                <a href="#">Política de privacidad</a>
+                <a href="#">Libro de Reclamaciones</a>
+            </div>
+        </div>
+        <p class="pie-final">© 2026 Fuchiball · Barranca, Perú</p>
+    </footer>
+
+    <a href="https://wa.me/51941336811" class="whatsapp" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">💬</a>
+
+    <script src="js/datos.js"></script>
+    <script src="js/comun.js"></script>
+    <script>
+        // Listado de eventos filtrable (RF-09)
+        const $ = (id) => document.getElementById(id);
+        DISTRITOS.forEach((d) => $("f-distrito").add(new Option(d, d)));
+        Object.keys(DEPORTES).forEach((d) => $("f-deporte").add(new Option(d, d)));
+
+        function llenarCategorias() {
+            const dep = $("f-deporte").value;
+            const cats = dep ? DEPORTES[dep].categorias : [...new Set(Object.values(DEPORTES).flatMap((d) => d.categorias))];
+            const actual = $("f-categoria").value;
+            $("f-categoria").innerHTML = `<option value="">Todas</option>` + cats.map((c) => `<option>${c}</option>`).join("");
+            if (cats.includes(actual)) $("f-categoria").value = actual;
+        }
+
+        function mostrar() {
+            const [dis, dep, cat] = [$("f-distrito").value, $("f-deporte").value, $("f-categoria").value];
+            const lista = EVENTOS.filter((e) =>
+                (!dis || buscarLocal(e.local).distrito === dis) && (!dep || e.deporte === dep) && (!cat || e.categoria === cat)
+            ).sort((a, b) => a.diasDesdeHoy - b.diasDesdeHoy);
+            $("contador-resultados").textContent = `${lista.length} ${lista.length === 1 ? "evento" : "eventos"}`;
+            $("resultados").innerHTML = lista.length
+                ? lista.map(tarjetaEvento).join("")
+                : `<div class="vacio" style="grid-column:1/-1">No hay eventos con esos filtros por ahora.</div>`;
+        }
+
+        $("filtros").addEventListener("change", (e) => {
+            if (e.target.id === "f-deporte") llenarCategorias();
+            mostrar();
+        });
+        llenarCategorias();
+        mostrar();
+    </script>
+</body>
+</html>

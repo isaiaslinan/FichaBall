@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local – Fuchiball</title>
+    <meta name="theme-color" content="#0b6b45">
+    <link rel="icon" type="image/png" href="src/app/icon.png">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- ========== CABECERA ========== -->
+    <header class="cabecera">
+        <a href="index.html" class="marca">
+            <img src="public/logo.png" alt="Logo de Fuchiball">
+            <span>Fuchiball</span>
+        </a>
+        <nav class="menu">
+            <a href="canchas.html">Canchas</a>
+            <a href="retos.html">Retos</a>
+            <a href="eventos.html">Eventos</a>
+            <a href="ayuda.html">Ayuda</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+        <div class="cabecera-acciones">
+            <a href="#" class="boton boton-chico">Ingresar</a>
+            <button type="button" class="menu-boton" aria-label="Abrir menú" aria-expanded="false">☰</button>
+        </div>
+    </header>
+
+    <main class="pagina">
+        <a href="canchas.html" class="volver">← Volver a canchas</a>
+
+        <div class="ficha" id="ficha">
+            <!-- ========== DATOS DEL LOCAL (se llenan desde js/datos.js) ========== -->
+            <div class="ficha-cabecera">
+                <div id="local-foto"></div>
+                <div class="ficha-cabeza">
+                    <div class="tarjeta-etiquetas" id="local-etiquetas" style="margin-top:14px"></div>
+                    <h1 id="local-nombre"></h1>
+                    <p class="texto-suave" id="local-direccion"></p>
+                </div>
+                <div class="acciones">
+                    <a class="boton boton-chico" id="btn-llegar" target="_blank" rel="noopener">🧭 Cómo llegar</a>
+                    <a class="boton boton-chico boton-borde" id="btn-whatsapp" target="_blank" rel="noopener">💬 WhatsApp del local</a>
+                </div>
+            </div>
+
+            <div class="ficha-detalles">
+                <div class="caja">
+                    <h2>Sobre el local</h2>
+                    <p class="texto-suave" id="local-descripcion"></p>
+                    <div id="local-videos"></div>
+                </div>
+                <div class="caja">
+                    <h2>Servicios</h2>
+                    <ul class="lista-servicios" id="local-servicios"></ul>
+                </div>
+                <div class="caja">
+                    <h2>Política de cancelación</h2>
+                    <p class="texto-suave" id="local-politica"></p>
+                </div>
+            </div>
+
+            <!-- ========== CALENDARIO Y RESERVA ========== -->
+            <div class="caja" id="reservar">
+                <h2>Reserva tu hora</h2>
+                <div class="pestanas" id="canchas-pestanas"></div>
+                <p class="cancha-info" id="cancha-info"></p>
+                <div class="dias" id="dias"></div>
+                <div class="leyenda">
+                    <span class="l-libre">Libre</span>
+                    <span class="l-apartada">Apartada</span>
+                    <span class="l-ocupada">Ocupada</span>
+                </div>
+                <div class="horas" id="horas"></div>
+                <div id="aviso-seleccion"></div>
+
+                <form class="formulario oculto" id="form-reserva" novalidate>
+                    <div class="resumen" id="resumen"></div>
+                    <label class="campo">Tu nombre
+                        <input type="text" id="r-nombre" autocomplete="name" maxlength="60" required>
+                    </label>
+                    <label class="campo">Tu celular
+                        <input type="tel" id="r-celular" autocomplete="tel" inputmode="numeric" placeholder="9XX XXX XXX" required>
+                    </label>
+                    <label class="check">
+                        <input type="checkbox" id="r-terminos">
+                        <span>Acepto los <a href="#" style="color:var(--verde)">términos y condiciones</a> y la <a href="#" style="color:var(--verde)">política de privacidad</a>.</span>
+                    </label>
+                    <div id="error-reserva"></div>
+                    <button type="submit" class="boton boton-ancho">Apartar y pagar con Yape</button>
+                    <p class="texto-suave" style="font-size:.82rem;text-align:center">Tu hora queda apartada 15 minutos mientras pagas. No necesitas cuenta.</p>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========== PIE DE PÁGINA ========== -->
+    <footer class="pie">
+        <div class="pie-columnas">
+            <div>
+                <a href="index.html" class="marca">
+                    <img src="public/logo.png" alt="">
+                    <span>Fuchiball</span>
+                </a>
+                <p>Busca, reserva y reta en las canchas de tu preferencia.</p>
+            </div>
+            <div>
+                <h4>Fuchiball</h4>
+                <a href="ayuda.html">Preguntas frecuentes</a>
+                <a href="contacto.html">Contacto</a>
+                <a href="contacto.html?tipo=local">Publica tu local</a>
+                <a href="reserva.html">Ver mi reserva</a>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <a href="#">Términos y condiciones</a>
+                <a href="#">Política de privacidad</a>
+                <a href="#">Libro de Reclamaciones</a>
+            </div>
+        </div>
+        <p class="pie-final">© 2026 Fuchiball · Barranca, Perú</p>
+    </footer>
+
+    <a href="https://wa.me/51941336811" class="whatsapp" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">💬</a>
+
+    <script src="js/datos.js"></script>
+    <script src="js/comun.js"></script>
+    <script src="js/local.js"></script>
+</body>
+</html>
