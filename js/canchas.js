@@ -29,6 +29,18 @@ $("f-deporte").value = params.get("deporte") || "";
 $("f-fecha").value = params.get("fecha") || hoyISO();
 $("f-hora").value = params.get("hora") || "";
 llenarFormatos();
+$("f-formato").value = params.get("formato") || "";
+$("f-precio").value = params.get("precio") || "";
+$("f-superficie").value = params.get("superficie") || "";
+$("f-techada").value = params.get("techada") || "";
+$("f-luz").checked = params.get("luz") === "1";
+$("f-promo").checked = params.get("promo") === "1";
+$("f-orden").value = params.get("orden") || "recomendado";
+const serviciosURL = (params.get("servicios") || "").split(",");
+document.querySelectorAll("#f-servicios input").forEach((i) => (i.checked = serviciosURL.includes(i.value)));
+if ([...document.querySelectorAll("#filtros details select, #filtros details input")].some((el) => el.value && (el.type !== "checkbox" || el.checked))) {
+    document.querySelector(".filtros-extra").open = true;
+}
 
 // Atajos "Libre ahora" y "Hoy en la noche" (RF-31)
 let ventana = null; // rango de horas a buscar { desde, hasta }
@@ -110,6 +122,19 @@ function mostrar() {
         // Recomendados: locales Pro destacados primero (RN-35), luego verificados y más reservados
         return (b.local.destacado - a.local.destacado) || (b.local.verificado - a.local.verificado) || (b.local.reservasMes - a.local.reservasMes);
     });
+
+    // La dirección guarda los filtros, así se puede compartir o recargar la búsqueda
+    const url = new URLSearchParams();
+    ["distrito", "deporte", "formato", "superficie", "techada"].forEach((k) => f[k] && url.set(k, f[k]));
+    if (f.fecha !== hoyISO()) url.set("fecha", f.fecha);
+    if (f.hora !== null) url.set("hora", f.hora);
+    if (f.precio) url.set("precio", f.precio);
+    if (f.luz) url.set("luz", "1");
+    if (f.promo) url.set("promo", "1");
+    if (f.servicios.length) url.set("servicios", f.servicios.join(","));
+    if (ventana) url.set("atajo", atajo);
+    if ($("f-orden").value !== "recomendado") url.set("orden", $("f-orden").value);
+    history.replaceState(null, "", url.toString() ? `?${url}` : location.pathname);
 
     $("contador-resultados").textContent = `${resultados.length} ${resultados.length === 1 ? "local" : "locales"} · ${fechaTexto(f.fecha)}`;
     $("resultados").innerHTML = resultados.length

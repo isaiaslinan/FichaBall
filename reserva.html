@@ -4,16 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mi reserva – Fuchiball</title>
-    <meta name="theme-color" content="#0b6b45">
+    <meta name="theme-color" content="#082419">
     <link rel="icon" type="image/png" href="src/app/icon.png">
     <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 
     <!-- ========== CABECERA ========== -->
+    <a href="#contenido-principal" class="saltar">Saltar al contenido</a>
     <header class="cabecera">
         <a href="index.html" class="marca">
-            <img src="public/logo.png" alt="Logo de Fuchiball">
+            <img src="public/logo.png" alt="Logo de Fuchiball" width="40" height="42">
             <span>Fuchiball</span>
         </a>
         <nav class="menu">
@@ -29,7 +30,7 @@
         </div>
     </header>
 
-    <main class="pagina" style="max-width:560px">
+    <main id="contenido-principal" class="pagina" style="max-width:560px">
         <!-- Todo el contenido de esta página lo arma js/reserva.js según el estado de la reserva -->
         <div id="contenido"></div>
     </main>
@@ -39,7 +40,7 @@
         <div class="pie-columnas">
             <div>
                 <a href="index.html" class="marca">
-                    <img src="public/logo.png" alt="">
+                    <img src="public/logo.png" alt="" width="40" height="42" loading="lazy">
                     <span>Fuchiball</span>
                 </a>
                 <p>Busca, reserva y reta en las canchas de tu preferencia.</p>

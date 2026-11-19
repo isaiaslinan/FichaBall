@@ -4,16 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Local – Fuchiball</title>
-    <meta name="theme-color" content="#0b6b45">
+    <meta name="theme-color" content="#082419">
     <link rel="icon" type="image/png" href="src/app/icon.png">
     <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 
     <!-- ========== CABECERA ========== -->
+    <a href="#contenido-principal" class="saltar">Saltar al contenido</a>
     <header class="cabecera">
         <a href="index.html" class="marca">
-            <img src="public/logo.png" alt="Logo de Fuchiball">
+            <img src="public/logo.png" alt="Logo de Fuchiball" width="40" height="42">
             <span>Fuchiball</span>
         </a>
         <nav class="menu">
@@ -29,7 +30,7 @@
         </div>
     </header>
 
-    <main class="pagina">
+    <main id="contenido-principal" class="pagina">
         <a href="canchas.html" class="volver">← Volver a canchas</a>
 
         <div class="ficha" id="ficha">
@@ -75,21 +76,21 @@
                     <span class="l-ocupada">Ocupada</span>
                 </div>
                 <div class="horas" id="horas"></div>
-                <div id="aviso-seleccion"></div>
+                <div id="aviso-seleccion" aria-live="polite"></div>
 
                 <form class="formulario oculto" id="form-reserva" novalidate>
                     <div class="resumen" id="resumen"></div>
                     <label class="campo">Tu nombre
-                        <input type="text" id="r-nombre" autocomplete="name" maxlength="60" required>
+                        <input type="text" id="r-nombre" name="nombre" autocomplete="name" maxlength="60" placeholder="Ej. Juan Pérez…" required>
                     </label>
                     <label class="campo">Tu celular
-                        <input type="tel" id="r-celular" autocomplete="tel" inputmode="numeric" placeholder="9XX XXX XXX" required>
+                        <input type="tel" id="r-celular" name="celular" autocomplete="tel" inputmode="numeric" placeholder="Ej. 941 336 811…" required>
                     </label>
                     <label class="check">
                         <input type="checkbox" id="r-terminos">
                         <span>Acepto los <a href="#" style="color:var(--verde)">términos y condiciones</a> y la <a href="#" style="color:var(--verde)">política de privacidad</a>.</span>
                     </label>
-                    <div id="error-reserva"></div>
+                    <div id="error-reserva" aria-live="polite"></div>
                     <button type="submit" class="boton boton-ancho">Apartar y pagar con Yape</button>
                     <p class="texto-suave" style="font-size:.82rem;text-align:center">Tu hora queda apartada 15 minutos mientras pagas. No necesitas cuenta.</p>
                 </form>
@@ -102,7 +103,7 @@
         <div class="pie-columnas">
             <div>
                 <a href="index.html" class="marca">
-                    <img src="public/logo.png" alt="">
+                    <img src="public/logo.png" alt="" width="40" height="42" loading="lazy">
                     <span>Fuchiball</span>
                 </a>
                 <p>Busca, reserva y reta en las canchas de tu preferencia.</p>

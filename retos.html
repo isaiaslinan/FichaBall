@@ -5,16 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Retos: busco rival – Fuchiball</title>
     <meta name="description" content="Retos de fútbol, vóley y básquet en la provincia de Barranca. Encuentra rival para tu equipo.">
-    <meta name="theme-color" content="#0b6b45">
+    <meta name="theme-color" content="#082419">
     <link rel="icon" type="image/png" href="src/app/icon.png">
     <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 
     <!-- ========== CABECERA ========== -->
+    <a href="#contenido-principal" class="saltar">Saltar al contenido</a>
     <header class="cabecera">
         <a href="index.html" class="marca">
-            <img src="public/logo.png" alt="Logo de Fuchiball">
+            <img src="public/logo.png" alt="Logo de Fuchiball" width="40" height="42">
             <span>Fuchiball</span>
         </a>
         <nav class="menu">
@@ -30,7 +31,7 @@
         </div>
     </header>
 
-    <main class="pagina">
+    <main id="contenido-principal" class="pagina">
         <h1 class="pagina-titulo">Retos: busco rival</h1>
         <p class="pagina-sub">Equipos que buscan rival en la provincia de Barranca. Acepta uno o publica el tuyo.</p>
 
@@ -69,9 +70,9 @@
     </main>
 
     <!-- Ventana: hace falta cuenta (las cuentas llegan en el Paso 3 del plan) -->
-    <div class="modal oculto" id="modal-cuenta">
+    <div class="modal oculto" id="modal-cuenta" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
         <div class="modal-caja">
-            <h2>Necesitas una cuenta</h2>
+            <h2 id="modal-titulo">Necesitas una cuenta</h2>
             <p>Para publicar o aceptar retos tienes que crear tu cuenta gratis y armar tu equipo. Así cuidamos que todos cumplan.</p>
             <div class="acciones" style="justify-content:center">
                 <a href="#" class="boton">Crear mi cuenta</a>
@@ -85,7 +86,7 @@
         <div class="pie-columnas">
             <div>
                 <a href="index.html" class="marca">
-                    <img src="public/logo.png" alt="">
+                    <img src="public/logo.png" alt="" width="40" height="42" loading="lazy">
                     <span>Fuchiball</span>
                 </a>
                 <p>Busca, reserva y reta en las canchas de tu preferencia.</p>

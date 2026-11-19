@@ -4,16 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contacto – Fuchiball</title>
-    <meta name="theme-color" content="#0b6b45">
+    <meta name="theme-color" content="#082419">
     <link rel="icon" type="image/png" href="src/app/icon.png">
     <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 
     <!-- ========== CABECERA ========== -->
+    <a href="#contenido-principal" class="saltar">Saltar al contenido</a>
     <header class="cabecera">
         <a href="index.html" class="marca">
-            <img src="public/logo.png" alt="Logo de Fuchiball">
+            <img src="public/logo.png" alt="Logo de Fuchiball" width="40" height="42">
             <span>Fuchiball</span>
         </a>
         <nav class="menu">
@@ -29,20 +30,20 @@
         </div>
     </header>
 
-    <main class="pagina" style="max-width:600px">
+    <main id="contenido-principal" class="pagina" style="max-width:600px">
         <h1 class="pagina-titulo">Contáctanos</h1>
         <p class="pagina-sub">Dudas, sugerencias, publicar tu local o auspicios. Te respondemos por correo o WhatsApp.</p>
 
         <form class="caja formulario" id="form-contacto" novalidate>
             <label class="campo">Tu nombre
-                <input type="text" id="c-nombre" maxlength="60" autocomplete="name">
+                <input type="text" id="c-nombre" name="nombre" maxlength="60" autocomplete="name">
             </label>
             <div class="rejilla-2">
                 <label class="campo">Correo
-                    <input type="email" id="c-correo" autocomplete="email">
+                    <input type="email" id="c-correo" name="correo" autocomplete="email" spellcheck="false" placeholder="Ej. tu@correo.com…">
                 </label>
                 <label class="campo">Celular
-                    <input type="tel" id="c-celular" inputmode="numeric" autocomplete="tel" placeholder="9XX XXX XXX">
+                    <input type="tel" id="c-celular" name="celular" inputmode="numeric" autocomplete="tel" placeholder="Ej. 941 336 811…">
                 </label>
             </div>
             <p class="texto-suave" style="font-size:.8rem;margin-top:-6px">Deja al menos uno: correo o celular.</p>
@@ -60,7 +61,7 @@
                 <span id="c-contador" style="text-align:right;font-size:.8rem">0 / 1000</span>
             </label>
             <label class="check"><input type="checkbox" id="c-robot"> No soy un robot</label>
-            <div id="c-error"></div>
+            <div id="c-error" aria-live="polite"></div>
             <button class="boton boton-ancho">Enviar mensaje</button>
         </form>
 
@@ -77,7 +78,7 @@
         <div class="pie-columnas">
             <div>
                 <a href="index.html" class="marca">
-                    <img src="public/logo.png" alt="">
+                    <img src="public/logo.png" alt="" width="40" height="42" loading="lazy">
                     <span>Fuchiball</span>
                 </a>
                 <p>Busca, reserva y reta en las canchas de tu preferencia.</p>
@@ -125,16 +126,19 @@
 
         $("form-contacto").addEventListener("submit", (e) => {
             e.preventDefault();
-            const error = (msg) => ($("c-error").innerHTML = `<p class="aviso aviso-error">${msg}</p>`);
+            const error = (msg, campo) => {
+                $("c-error").innerHTML = `<p class="aviso aviso-error">${msg}</p>`;
+                if (campo) $(campo).focus();
+            };
             const correo = $("c-correo").value.trim();
             const celular = $("c-celular").value.trim();
 
-            if ($("c-nombre").value.trim().length < 2) return error("Escribe tu nombre.");
-            if (!correo && !celular) return error("Deja tu correo o tu celular para poder responderte.");
-            if (correo && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) return error("Revisa tu correo.");
-            if (celular && !normalizarCelular(celular)) return error("Escribe un celular de 9 dígitos que empiece con 9.");
-            if ($("c-mensaje").value.trim().length < 5) return error("Escribe tu mensaje.");
-            if (!$("c-robot").checked) return error("Marca la casilla \"No soy un robot\".");
+            if ($("c-nombre").value.trim().length < 2) return error("Escribe tu nombre.", "c-nombre");
+            if (!correo && !celular) return error("Deja tu correo o tu celular para poder responderte.", "c-correo");
+            if (correo && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) return error("Revisa tu correo: debe tener la forma nombre@correo.com.", "c-correo");
+            if (celular && !normalizarCelular(celular)) return error("Escribe un celular de 9 dígitos que empiece con 9.", "c-celular");
+            if ($("c-mensaje").value.trim().length < 5) return error("Escribe tu mensaje.", "c-mensaje");
+            if (!$("c-robot").checked) return error("Marca la casilla “No soy un robot”.", "c-robot");
             if (enviadosHoy() >= MAX_MENSAJES_DIA) return error("Ya enviaste 3 mensajes hoy. Intenta mañana o escríbenos por WhatsApp.");
 
             try {

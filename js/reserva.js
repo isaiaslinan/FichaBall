@@ -60,9 +60,9 @@ function pintarBuscador() {
         <p class="pagina-sub">Escribe el código que recibiste al reservar.</p>
         <form class="caja formulario" id="form-codigo">
             <label class="campo">Código de reserva
-                <input type="text" id="codigo" placeholder="FB-XXXXX" required style="text-transform:uppercase">
+                <input type="text" id="codigo" name="codigo" autocomplete="off" spellcheck="false" placeholder="Ej. FB-7K2QM…" required style="text-transform:uppercase">
             </label>
-            <div id="error-codigo"></div>
+            <div id="error-codigo" aria-live="polite"></div>
             <button class="boton boton-ancho">Buscar</button>
         </form>
         ${mias.length ? `
@@ -115,9 +115,9 @@ function pintarApartada(r, local) {
             </label>
             <img id="vista" class="vista-previa oculto" alt="Vista previa de la captura">
             <label class="campo">Número de operación de Yape
-                <input type="text" id="operacion" inputmode="numeric" placeholder="Aparece en tu comprobante" maxlength="12">
+                <input type="text" id="operacion" name="operacion" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="Ej. 01234567…" maxlength="12">
             </label>
-            <div id="error-pago"></div>
+            <div id="error-pago" aria-live="polite"></div>
             <button class="boton boton-ancho">Enviar comprobante</button>
             <button type="button" class="boton boton-borde boton-ancho" id="cancelar">Cancelar reserva</button>
         </form>
@@ -153,15 +153,18 @@ function pintarApartada(r, local) {
 
     $("form-pago").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const error = (msg) => ($("error-pago").innerHTML = `<p class="aviso aviso-error">${msg}</p>`);
+        const error = (msg, campo) => {
+            $("error-pago").innerHTML = `<p class="aviso aviso-error">${msg}</p>`;
+            $(campo).focus();
+        };
         const archivo = $("captura").files[0];
         const operacion = $("operacion").value.replace(/\D/g, "");
 
         if (Date.now() > r.vence) return pintar();
-        if (!archivo) return error("Sube la captura de tu pago.");
-        if (!["image/jpeg", "image/png", "image/webp"].includes(archivo.type)) return error("La captura debe ser una imagen JPG, PNG o WEBP.");
-        if (archivo.size > MAX_MB_CAPTURA * 1024 * 1024) return error(`La imagen pesa más de ${MAX_MB_CAPTURA} MB.`);
-        if (operacion.length < 6) return error("Escribe el número de operación que aparece en tu Yape.");
+        if (!archivo) return error("Sube la captura de tu pago con el botón de arriba.", "captura");
+        if (!["image/jpeg", "image/png", "image/webp"].includes(archivo.type)) return error("La captura debe ser una imagen JPG, PNG o WEBP. Elige otro archivo.", "captura");
+        if (archivo.size > MAX_MB_CAPTURA * 1024 * 1024) return error(`La imagen pesa más de ${MAX_MB_CAPTURA} MB. Recórtala o toma otra captura.`, "captura");
+        if (operacion.length < 6) return error("Escribe el número de operación: aparece en tu comprobante de Yape.", "operacion");
 
         // RN-41: si el número de operación o la imagen ya se usaron, se marca como sospechosa (no se bloquea)
         const huella = await huellaArchivo(archivo);

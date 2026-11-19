@@ -139,14 +139,18 @@ function pintarResumen() {
 // ---------- Apartar la reserva ----------
 $("form-reserva").addEventListener("submit", (e) => {
     e.preventDefault();
-    const error = (msg) => ($("error-reserva").innerHTML = `<p class="aviso aviso-error">${msg}</p>`);
+    // Muestra el error y lleva el cursor al campo que hay que corregir
+    const error = (msg, campo) => {
+        $("error-reserva").innerHTML = `<p class="aviso aviso-error">${msg}</p>`;
+        if (campo) $(campo).focus();
+    };
     $("error-reserva").innerHTML = "";
 
     const nombre = $("r-nombre").value.trim();
     const celular = normalizarCelular($("r-celular").value);
-    if (nombre.length < 3) return error("Escribe tu nombre.");
-    if (!celular) return error("Escribe un celular peruano válido de 9 dígitos que empiece con 9.");
-    if (!$("r-terminos").checked) return error("Debes aceptar los términos y la política de privacidad.");
+    if (nombre.length < 3) return error("Escribe tu nombre para que el local sepa quién reservó.", "r-nombre");
+    if (!celular) return error("Escribe un celular de 9 dígitos que empiece con 9, por ejemplo 941 336 811.", "r-celular");
+    if (!$("r-terminos").checked) return error("Marca la casilla para aceptar los términos y la política de privacidad.", "r-terminos");
 
     // RN-09: máximo 2 reservas apartadas o pendientes por celular
     const activas = reservasActualizadas().filter((r) => r.celular === celular && ["apartada", "pendiente"].includes(r.estado));

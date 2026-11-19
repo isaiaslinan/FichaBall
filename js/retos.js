@@ -66,11 +66,23 @@ function mostrar() {
 }
 
 // Publicar y aceptar exigen cuenta (RN-18)
-const abrirModal = () => $("modal-cuenta").classList.remove("oculto");
-$("btn-publicar").addEventListener("click", abrirModal);
-$("resultados").addEventListener("click", (e) => { if (e.target.dataset.aceptar) abrirModal(); });
-$("cerrar-modal").addEventListener("click", () => $("modal-cuenta").classList.add("oculto"));
-$("modal-cuenta").addEventListener("click", (e) => { if (e.target.id === "modal-cuenta") $("modal-cuenta").classList.add("oculto"); });
+let botonQueAbrio = null;
+const abrirModal = (boton) => {
+    botonQueAbrio = boton;
+    $("modal-cuenta").classList.remove("oculto");
+    $("modal-cuenta").querySelector(".boton").focus();
+};
+const cerrarModal = () => {
+    $("modal-cuenta").classList.add("oculto");
+    botonQueAbrio?.focus();
+};
+$("btn-publicar").addEventListener("click", (e) => abrirModal(e.currentTarget));
+$("resultados").addEventListener("click", (e) => { if (e.target.dataset.aceptar) abrirModal(e.target); });
+$("cerrar-modal").addEventListener("click", cerrarModal);
+$("modal-cuenta").addEventListener("click", (e) => { if (e.target.id === "modal-cuenta") cerrarModal(); });
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !$("modal-cuenta").classList.contains("oculto")) cerrarModal();
+});
 
 $("filtros").addEventListener("change", (e) => {
     if (e.target.id === "f-deporte") llenarSegunDeporte();

@@ -9,8 +9,10 @@ const ANTICIPACION_MIN_H = 1;    // RN-04
 const ANTICIPACION_MAX_DIAS = 14;
 
 // ---------- Formatos ----------
+const FORMATO_SOLES = new Intl.NumberFormat("es-PE", { style: "currency", currency: "PEN", minimumFractionDigits: 2 });
+
 function soles(monto) {
-    return "S/ " + Number(monto).toFixed(2);
+    return FORMATO_SOLES.format(monto);
 }
 
 function horaTexto(h) {
