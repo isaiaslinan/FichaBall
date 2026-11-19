@@ -1,0 +1,161 @@
+/* ===== COLORES DE FUCHIBALL (cámbialos aquí y se cambian en toda la página) ===== */
+:root {
+    --fondo: #07140f;
+    --fondo-tarjeta: #0d221a;
+    --borde: #1d3b2e;
+    --texto: #e6f2ec;
+    --texto-suave: #a9c2b6;
+    --verde: #2fb67c;
+    --verde-oscuro: #0b6b45;
+    --rojo: #d91023;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+/* ===== BOTONES ===== */
+.boton {
+    display: inline-block;
+    background: var(--verde-oscuro);
+    color: #fff;
+    font-weight: 600;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: transform .1s, background .2s;
+}
+.boton:hover { background: var(--verde); }
+.boton:active { transform: scale(.97); }
+.boton-chico { padding: 8px 16px; font-size: .9rem; }
+.boton-borde { background: transparent; border: 2px solid var(--verde); }
+.boton-borde:hover { background: var(--verde-oscuro); }
+
+/* ===== CABECERA ===== */
+.cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    background: rgba(7, 20, 15, .92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--borde);
+}
+.marca { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.2rem; color: var(--verde); }
+.marca img { width: 36px; height: auto; }
+.menu { display: none; gap: 20px; font-size: .95rem; color: var(--texto-suave); }
+.menu a:hover { color: var(--texto); }
+
+/* ===== PORTADA ===== */
+.portada {
+    padding: 40px 16px 32px;
+    text-align: center;
+    background: radial-gradient(circle at top, #0f3a28 0%, var(--fondo) 70%);
+}
+.portada h1 { font-size: 2rem; line-height: 1.15; max-width: 640px; margin: 0 auto; }
+.subtitulo { color: var(--texto-suave); max-width: 520px; margin: 14px auto 24px; }
+
+.buscador {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 14px;
+    background: var(--fondo-tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    text-align: left;
+}
+.buscador label { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: .8rem; color: var(--texto-suave); }
+.buscador select, .buscador input {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--borde);
+    background: var(--fondo);
+    color: var(--texto);
+    font-size: 1rem;
+    color-scheme: dark;
+    width: 100%;
+    min-width: 0;
+}
+.buscador .boton { grid-column: 1 / -1; }
+
+.atajos { display: flex; justify-content: center; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.atajo { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--borde); background: var(--fondo-tarjeta); font-size: .9rem; }
+.atajo:hover { border-color: var(--verde); }
+
+/* ===== SECCIONES ===== */
+.seccion { padding: 40px 16px; max-width: 960px; margin: 0 auto; text-align: center; }
+.seccion h2 { font-size: 1.5rem; margin-bottom: 12px; }
+.seccion > p { color: var(--texto-suave); max-width: 560px; margin: 0 auto 20px; }
+
+.pasos { display: grid; gap: 14px; margin-top: 20px; }
+.paso { background: var(--fondo-tarjeta); border: 1px solid var(--borde); border-radius: 16px; padding: 20px; text-align: left; }
+.paso h3 { margin: 10px 0 6px; font-size: 1.1rem; }
+.paso p { color: var(--texto-suave); font-size: .95rem; }
+.numero {
+    display: inline-grid;
+    place-items: center;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--verde-oscuro);
+    font-weight: 700;
+}
+
+.destacada { border-top: 3px solid var(--rojo); border-bottom: 3px solid var(--rojo); max-width: none; background: var(--fondo-tarjeta); }
+
+.distritos { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.distritos li { padding: 6px 14px; border: 1px solid var(--verde-oscuro); border-radius: 999px; color: var(--verde); font-size: .95rem; }
+
+.duenos { background: linear-gradient(135deg, var(--verde-oscuro), #064d31); border-radius: 20px; margin: 20px 16px 40px; }
+.duenos > p { color: #d4ebe0; }
+.duenos .boton { background: #fff; color: var(--verde-oscuro); }
+
+/* ===== PIE DE PÁGINA ===== */
+.pie { border-top: 1px solid var(--borde); padding: 32px 16px 90px; color: var(--texto-suave); font-size: .9rem; }
+.pie-columnas { display: grid; gap: 24px; max-width: 960px; margin: 0 auto; }
+.pie h4 { color: var(--texto); margin-bottom: 8px; }
+.pie-columnas a:not(.marca) { display: block; padding: 3px 0; }
+.pie-columnas a:hover { color: var(--texto); }
+.pie .marca { margin-bottom: 8px; }
+.pie-final { text-align: center; margin-top: 28px; font-size: .8rem; }
+
+/* ===== BOTÓN FLOTANTE WHATSAPP ===== */
+.whatsapp {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    width: 56px; height: 56px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #25d366;
+    font-size: 1.6rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .4);
+}
+
+/* ===== PANTALLAS GRANDES (tablet y computadora) ===== */
+@media (min-width: 720px) {
+    .menu { display: flex; }
+    .portada { padding: 72px 24px 56px; }
+    .portada h1 { font-size: 3rem; }
+    .buscador { grid-template-columns: repeat(4, 1fr); }
+    .pasos { grid-template-columns: repeat(3, 1fr); }
+    .pie-columnas { grid-template-columns: 2fr 1fr 1fr; }
+    .duenos { margin: 20px auto 56px; }
+}

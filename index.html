@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuchiball – Reserva canchas en Barranca</title>
+    <meta name="description" content="Encuentra una cancha libre en Barranca, Supe, Puerto Supe, Pativilca y Paramonga, mira precios y horarios y reserva pagando con Yape.">
+    <meta name="theme-color" content="#0b6b45">
+    <link rel="icon" type="image/png" href="src/app/icon.png">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- ========== CABECERA ========== -->
+    <header class="cabecera">
+        <a href="index.html" class="marca">
+            <img src="public/logo.png" alt="Logo de Fuchiball">
+            <span>Fuchiball</span>
+        </a>
+        <nav class="menu">
+            <a href="#canchas">Canchas</a>
+            <a href="#retos">Retos</a>
+            <a href="#eventos">Eventos</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+        <a href="#" class="boton boton-chico">Ingresar</a>
+    </header>
+
+    <main>
+
+        <!-- ========== PORTADA CON BUSCADOR ========== -->
+        <section class="portada">
+            <h1>Encuentra tu cancha y juega hoy</h1>
+            <p class="subtitulo">Mira precios, fotos y horarios libres de las canchas de la provincia de Barranca. Reserva en segundos y paga con Yape.</p>
+
+            <form class="buscador" onsubmit="return false;">
+                <label>
+                    Distrito
+                    <select>
+                        <option>Todos</option>
+                        <option>Barranca</option>
+                        <option>Supe</option>
+                        <option>Puerto Supe</option>
+                        <option>Pativilca</option>
+                        <option>Paramonga</option>
+                    </select>
+                </label>
+                <label>
+                    Deporte
+                    <select>
+                        <option>Fútbol</option>
+                        <option>Vóley</option>
+                        <option>Básquet</option>
+                    </select>
+                </label>
+                <label>
+                    Fecha
+                    <input type="date">
+                </label>
+                <label>
+                    Hora
+                    <input type="time" step="3600" value="20:00">
+                </label>
+                <button type="submit" class="boton">Buscar canchas</button>
+            </form>
+
+            <div class="atajos">
+                <a href="#" class="atajo">⚡ Libre ahora</a>
+                <a href="#" class="atajo">🌙 Hoy en la noche</a>
+            </div>
+        </section>
+
+        <!-- ========== CÓMO FUNCIONA ========== -->
+        <section class="seccion" id="canchas">
+            <h2>Reservar es así de fácil</h2>
+            <div class="pasos">
+                <article class="paso">
+                    <span class="numero">1</span>
+                    <h3>Elige tu cancha</h3>
+                    <p>Filtra por distrito, deporte, hora y precio. Ve fotos y videos del local.</p>
+                </article>
+                <article class="paso">
+                    <span class="numero">2</span>
+                    <h3>Aparta tu hora</h3>
+                    <p>Tu hora queda guardada 15 minutos mientras pagas. Nadie más puede tomarla.</p>
+                </article>
+                <article class="paso">
+                    <span class="numero">3</span>
+                    <h3>Paga con Yape</h3>
+                    <p>Yapea directo al dueño del local, sube tu captura y listo: el dueño confirma tu reserva.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========== RETOS ========== -->
+        <section class="seccion destacada" id="retos">
+            <h2>¿Buscas rival?</h2>
+            <p>Publica un reto con tu equipo de fútbol o vóley, elige fecha, hora y distrito, y espera que otro equipo lo acepte. Varones, mujeres, mixto (vóley) y gay.</p>
+            <a href="#" class="boton">Ver retos abiertos</a>
+        </section>
+
+        <!-- ========== EVENTOS ========== -->
+        <section class="seccion" id="eventos">
+            <h2>Campeonatos y eventos</h2>
+            <p>Los locales publican sus campeonatos aquí. Crea tu cuenta y te avisamos cuando haya uno en tu distrito y deporte.</p>
+            <a href="#" class="boton boton-borde">Crear mi cuenta</a>
+        </section>
+
+        <!-- ========== DISTRITOS ========== -->
+        <section class="seccion">
+            <h2>Estamos en</h2>
+            <ul class="distritos">
+                <li>Barranca</li>
+                <li>Supe</li>
+                <li>Puerto Supe</li>
+                <li>Pativilca</li>
+                <li>Paramonga</li>
+            </ul>
+        </section>
+
+        <!-- ========== PARA DUEÑOS ========== -->
+        <section class="seccion duenos">
+            <h2>¿Tienes una cancha?</h2>
+            <p>Publica tu local gratis durante el lanzamiento. Recibe reservas, cobra con tu propio Yape y olvídate de contestar WhatsApp todo el día.</p>
+            <a href="#contacto" class="boton">Quiero publicar mi local</a>
+        </section>
+
+    </main>
+
+    <!-- ========== PIE DE PÁGINA ========== -->
+    <footer class="pie" id="contacto">
+        <div class="pie-columnas">
+            <div>
+                <a href="index.html" class="marca">
+                    <img src="public/logo.png" alt="">
+                    <span>Fuchiball</span>
+                </a>
+                <p>Busca, reserva y reta en las canchas de la provincia de Barranca.</p>
+            </div>
+            <div>
+                <h4>Fuchiball</h4>
+                <a href="#">Preguntas frecuentes</a>
+                <a href="#">Contacto</a>
+                <a href="#">Publica tu local</a>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <a href="#">Términos y condiciones</a>
+                <a href="#">Política de privacidad</a>
+                <a href="#">Libro de Reclamaciones</a>
+            </div>
+        </div>
+        <p class="pie-final">© 2026 Fuchiball · Barranca, Perú</p>
+    </footer>
+
+    <!-- Botón flotante de WhatsApp de soporte (cambia el número 51999999999 por el real) -->
+    <a href="https://wa.me/51999999999" class="whatsapp" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">💬</a>
+
+</body>
+</html>
