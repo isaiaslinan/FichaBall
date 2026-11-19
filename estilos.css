@@ -96,14 +96,10 @@ p { text-wrap: pretty; }
     backdrop-filter: blur(8px);
     border-bottom: 3px solid var(--rojo);
 }
-.marca { display: flex; align-items: center; gap: 8px; }
-.marca img {
-    height: 56px; width: auto;
-    filter: brightness(1.45) saturate(1.15)
-        drop-shadow(0 0 1px #9ff5c9)
-        drop-shadow(0 0 1px #9ff5c9)
-        drop-shadow(0 0 6px rgba(159, 245, 201, .55));
-}
+/* El logo (public/logo-marca.png) ya trae el contorno verde y el brillo,
+   así se ve idéntico en la cabecera, el pie y todas las páginas. */
+.marca { display: flex; align-items: center; gap: 4px; }
+.marca img { height: 72px; width: auto; margin: -9px -6px -9px -10px; }
 .marca span { font-family: var(--titulo); font-style: italic; font-weight: 800; font-size: 1.95rem; letter-spacing: .01em; }
 .menu { display: none; gap: 22px; font-weight: 500; color: var(--tiza-suave); }
 .menu a:hover { color: var(--tiza); }
