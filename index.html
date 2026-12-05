@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FichaBall – Reserva canchas en Barranca</title>
+    <meta name="description" content="Encuentra una cancha libre en Barranca, Supe, Puerto Supe, Pativilca y Paramonga, mira precios y horarios y reserva pagando con Yape.">
+    <!-- Vista previa al compartir por WhatsApp y redes, y dirección oficial para Google (RF-74) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="FichaBall">
+    <meta property="og:title" content="FichaBall – Reserva canchas en Barranca">
+    <meta property="og:description" content="Encuentra una cancha libre en Barranca, Supe, Puerto Supe, Pativilca y Paramonga, mira precios y horarios y reserva pagando con Yape.">
+    <meta property="og:image" content="https://fichaball.pe/public/logo-marca.png">
+    <meta property="og:locale" content="es_PE">
+    <link rel="canonical" href="https://fichaball.pe/">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="icon" type="image/png" href="public/icons/favicon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="public/icons/apple-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="FichaBall">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="stylesheet" href="estilos.css?v=52">
+</head>
+<body>
+
+    <!-- ========== CABECERA ========== -->
+    <a href="#contenido-principal" class="saltar">Saltar al contenido</a>
+    <header class="cabecera">
+        <a href="index.html" class="marca">
+            <img src="public/logo-marca.png" alt="Logo de FichaBall" width="70" height="72">
+            <span>FichaBall</span>
+        </a>
+        <nav class="menu">
+            <a href="canchas.html">Canchas</a>
+            <a href="retos.html">Retos</a>
+            <a href="eventos.html">Eventos</a>
+            <a href="ayuda.html">Ayuda</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+        <div class="cabecera-acciones">
+            <a href="ingresar.html" class="boton boton-chico">Ingresar</a>
+            <button type="button" class="menu-boton" aria-label="Abrir menú" aria-expanded="false">☰</button>
+        </div>
+    </header>
+
+    <main id="contenido-principal">
+
+        <!-- ========== PORTADA CON BUSCADOR ========== -->
+        <section class="portada">
+          <div class="portada-interior">
+            <h1><span>Encuentra</span> <span>tu cancha</span> <span>y juega hoy</span></h1>
+            <p class="subtitulo">Mira precios, fotos y horarios libres de las canchas de la provincia de Barranca. Reserva en segundos y paga con Yape.</p>
+
+            <form class="buscador" action="canchas.html" method="get">
+                <label>
+                    Distrito
+                    <select name="distrito">
+                        <option value="">Todos</option>
+                        <option>Barranca</option>
+                        <option>Supe</option>
+                        <option>Puerto Supe</option>
+                        <option>Pativilca</option>
+                        <option>Paramonga</option>
+                    </select>
+                </label>
+                <label>
+                    Deporte
+                    <select name="deporte">
+                        <option value="">Todos</option>
+                        <option>Fútbol</option>
+                        <option>Vóley</option>
+                        <option>Básquet</option>
+                    </select>
+                </label>
+                <label>
+                    Fecha
+                    <input type="date" name="fecha" id="buscador-fecha">
+                </label>
+                <label>
+                    Hora
+                    <select name="hora">
+                        <option value="">Cualquiera</option>
+                        <option value="8">8:00 a. m.</option>
+                        <option value="10">10:00 a. m.</option>
+                        <option value="12">12:00 p. m.</option>
+                        <option value="14">2:00 p. m.</option>
+                        <option value="16">4:00 p. m.</option>
+                        <option value="18">6:00 p. m.</option>
+                        <option value="19">7:00 p. m.</option>
+                        <option value="20" selected>8:00 p. m.</option>
+                        <option value="21">9:00 p. m.</option>
+                        <option value="22">10:00 p. m.</option>
+                    </select>
+                </label>
+                <button type="submit" class="boton">Buscar canchas</button>
+            </form>
+
+            <div class="atajos">
+                <a href="canchas.html?atajo=ahora" class="atajo">⚡ Libre ahora</a>
+                <a href="canchas.html?atajo=noche" class="atajo">🌙 Hoy en la noche</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== CANCHAS DESTACADAS (se llenan solas desde js/datos.js) ========== -->
+        <section class="seccion">
+            <h2>Canchas destacadas</h2>
+            <div class="tarjetas" id="destacadas"></div>
+            <a href="canchas.html" class="boton boton-borde">Ver todas las canchas</a>
+        </section>
+
+        <!-- ========== CÓMO FUNCIONA ========== -->
+        <section class="seccion" id="canchas">
+            <h2>Reservar es así de fácil</h2>
+            <div class="pasos">
+                <article class="paso">
+                    <span class="numero">1</span>
+                    <h3>Elige tu cancha</h3>
+                    <p>Filtra por distrito, deporte, hora y precio. Ve fotos y videos del local.</p>
+                </article>
+                <article class="paso">
+                    <span class="numero">2</span>
+                    <h3>Aparta tu hora</h3>
+                    <p>Tu hora queda guardada 15 minutos mientras pagas. Nadie más puede tomarla.</p>
+                </article>
+                <article class="paso">
+                    <span class="numero">3</span>
+                    <h3>Paga con Yape</h3>
+                    <p>Yapea directo al dueño del local, sube tu captura y listo: el dueño confirma tu reserva.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========== RETOS ========== -->
+        <section class="seccion destacada" id="retos">
+            <h2>¿Buscas rival?</h2>
+            <p>Publica un reto con tu equipo de fútbol o vóley, elige fecha, hora y distrito, y espera que otro equipo lo acepte.</p>
+            <a href="retos.html" class="boton">Ver retos abiertos</a>
+        </section>
+
+        <!-- ========== EVENTOS (los próximos se llenan solos desde js/datos.js) ========== -->
+        <section class="seccion" id="eventos">
+            <h2>Campeonatos y eventos</h2>
+            <p>Los locales publican sus campeonatos aquí. Crea tu cuenta y te avisamos cuando haya uno en tu distrito y deporte.</p>
+            <div class="lista-eventos" id="proximos-eventos"></div>
+            <a href="eventos.html" class="boton boton-borde">Ver todos los eventos</a>
+        </section>
+
+        <!-- ========== DISTRITOS ========== -->
+        <section class="seccion">
+            <h2>Estamos en</h2>
+            <ul class="distritos">
+                <li>Barranca</li>
+                <li>Supe</li>
+                <li>Puerto Supe</li>
+                <li>Pativilca</li>
+                <li>Paramonga</li>
+            </ul>
+        </section>
+
+        <!-- ========== PARA DUEÑOS ========== -->
+        <section class="seccion duenos">
+            <h2>¿Tienes una cancha?</h2>
+            <p>Publica tu local gratis durante el lanzamiento. Recibe reservas, cobra con tu propio Yape y olvídate de contestar WhatsApp todo el día.</p>
+            <a href="contacto.html?tipo=local" class="boton">Quiero publicar mi local</a>
+        </section>
+
+    </main>
+
+    <!-- ========== PIE DE PÁGINA ========== -->
+    <footer class="pie">
+        <div class="pie-columnas">
+            <div>
+                <a href="index.html" class="marca">
+                    <img src="public/logo-marca.png" alt="" width="70" height="72" loading="lazy">
+                    <span>FichaBall</span>
+                </a>
+                <p>Busca, reserva y reta en las canchas de tu preferencia.</p>
+            </div>
+            <div>
+                <h4>FichaBall</h4>
+                <a href="contacto.html">Contacto</a>
+                <a href="contacto.html?tipo=local">Publica tu local</a>
+                <a href="ingresar.html">Acceso locales y administrador</a>
+                <a href="reserva.html">Ver mi reserva</a>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <a href="terminos.html">Términos y condiciones</a>
+                <a href="privacidad.html">Política de privacidad</a>
+                <a href="reclamaciones.html">📕 Libro de Reclamaciones</a>
+            </div>
+        </div>
+        <p class="pie-final">© 2026 FichaBall · Barranca, Perú</p>
+    </footer>
+
+    <!-- Botón flotante de WhatsApp de soporte: +51 941 336 811 (en el enlace va sin + ni espacios) -->
+    <a href="https://wa.me/51941336811" class="whatsapp" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" fill="#fff"><path d="M16.02 3C9.38 3 4 8.37 4 15c0 2.37.69 4.58 1.88 6.44L4 29l7.76-1.83A12 12 0 0 0 16.02 28C22.65 28 28 22.63 28 16S22.65 3 16.02 3zm0 21.9c-1.78 0-3.44-.5-4.85-1.37l-.35-.2-4.6 1.08 1.1-4.48-.23-.37A9.86 9.86 0 0 1 6.1 15c0-5.46 4.45-9.9 9.92-9.9S25.9 9.54 25.9 15s-4.4 9.9-9.88 9.9zm5.44-7.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg></a>
+
+    <script src="js/datos.js?v=51"></script>
+    <script src="js/config.js?v=51"></script>
+    <script src="js/almacen.js?v=51"></script>
+    <script src="js/comun.js?v=51"></script>
+    <script src="js/inicio.js?v=51"></script>
+
+</body>
+</html>

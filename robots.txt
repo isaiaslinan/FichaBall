@@ -1,0 +1,10 @@
+# Qué puede ver Google (RF-74). Cambia el dominio cuando lo tengas.
+User-agent: *
+Disallow: /panel.html
+Disallow: /admin.html
+Disallow: /cuenta.html
+Disallow: /equipos.html
+Disallow: /reserva.html
+Disallow: /ingresar.html
+
+Sitemap: https://fichaball.pe/sitemap.xml

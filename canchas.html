@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canchas – FichaBall</title>
+    <meta name="description" content="Canchas de fútbol, vóley y básquet en Barranca, Supe, Puerto Supe, Pativilca y Paramonga con precios y horas libres.">
+    <!-- Vista previa al compartir por WhatsApp y redes, y dirección oficial para Google (RF-74) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="FichaBall">
+    <meta property="og:title" content="Canchas – FichaBall">
+    <meta property="og:description" content="Canchas de fútbol, vóley y básquet en Barranca, Supe, Puerto Supe, Pativilca y Paramonga con precios y horas libres.">
+    <meta property="og:image" content="https://fichaball.pe/public/logo-marca.png">
+    <meta property="og:locale" content="es_PE">
+    <link rel="canonical" href="https://fichaball.pe/canchas.html">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="icon" type="image/png" href="public/icons/favicon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="public/icons/apple-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="FichaBall">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="stylesheet" href="estilos.css?v=52">
+</head>
+<body>
+
+    <!-- ========== CABECERA ========== -->
+    <a href="#contenido-principal" class="saltar">Saltar al contenido</a>
+    <header class="cabecera">
+        <a href="index.html" class="marca">
+            <img src="public/logo-marca.png" alt="Logo de FichaBall" width="70" height="72">
+            <span>FichaBall</span>
+        </a>
+        <nav class="menu">
+            <a href="canchas.html">Canchas</a>
+            <a href="retos.html">Retos</a>
+            <a href="eventos.html">Eventos</a>
+            <a href="ayuda.html">Ayuda</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+        <div class="cabecera-acciones">
+            <a href="ingresar.html" class="boton boton-chico">Ingresar</a>
+            <button type="button" class="menu-boton" aria-label="Abrir menú" aria-expanded="false">☰</button>
+        </div>
+    </header>
+
+    <main id="contenido-principal" class="pagina">
+        <h1 class="pagina-titulo" id="titulo-canchas">Canchas</h1>
+        <p class="pagina-sub">Filtra y encuentra la hora libre que buscas.</p>
+
+        <!-- ========== FILTROS ========== -->
+        <form class="caja" id="filtros">
+            <div class="filtros">
+                <label class="campo">Distrito
+                    <select name="distrito" id="f-distrito"><option value="">Todos</option></select>
+                </label>
+                <label class="campo">Deporte
+                    <select name="deporte" id="f-deporte"><option value="">Todos</option></select>
+                </label>
+                <label class="campo">Fecha
+                    <input type="date" name="fecha" id="f-fecha">
+                </label>
+                <label class="campo">Hora
+                    <select name="hora" id="f-hora"><option value="">Cualquiera</option></select>
+                </label>
+            </div>
+
+            <details class="filtros-extra">
+                <summary>Más filtros</summary>
+                <div class="filtros">
+                    <label class="campo">Formato
+                        <select name="formato" id="f-formato"><option value="">Todos</option></select>
+                    </label>
+                    <label class="campo">Precio máximo por hora
+                        <select name="precio" id="f-precio">
+                            <option value="">Sin límite</option>
+                            <option value="40">Hasta S/ 40</option>
+                            <option value="60">Hasta S/ 60</option>
+                            <option value="80">Hasta S/ 80</option>
+                            <option value="100">Hasta S/ 100</option>
+                        </select>
+                    </label>
+                    <label class="campo">Superficie
+                        <select name="superficie" id="f-superficie"><option value="">Todas</option></select>
+                    </label>
+                    <label class="campo">Techada
+                        <select name="techada" id="f-techada">
+                            <option value="">Cualquiera</option>
+                            <option value="si">Techada</option>
+                            <option value="no">Al aire libre</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="checks">
+                    <label class="check"><input type="checkbox" name="luz" id="f-luz"> Con iluminación</label>
+                    <label class="check"><input type="checkbox" name="promo" id="f-promo"> En promo</label>
+                </div>
+                <p class="campo" style="margin-top:12px">Servicios</p>
+                <div class="checks" id="f-servicios"></div>
+            </details>
+        </form>
+
+        <!-- ========== RESULTADOS ========== -->
+        <div class="barra-resultados">
+            <strong id="contador-resultados"></strong>
+            <label class="campo">Ordenar
+                <select id="f-orden">
+                    <option value="recomendado">Recomendados</option>
+                    <option value="precio">Menor precio</option>
+                    <option value="cerca">Más cerca de mí</option>
+                    <option value="reservas">Más reservadas</option>
+                </select>
+            </label>
+        </div>
+        <div id="aviso-atajo"></div>
+        <div class="tarjetas" id="resultados"></div>
+
+        <!-- ========== CANCHAS POR DISTRITO Y DEPORTE (RF-74: enlaces para Google) ========== -->
+        <section class="caja enlaces-seo">
+            <h2>Canchas por distrito</h2>
+            <div class="enlaces-seo-rejilla">
+                <div><h3><a href="canchas.html?distrito=Barranca">Barranca</a></h3>
+                    <a href="canchas.html?deporte=F%C3%BAtbol&amp;distrito=Barranca">Canchas de fútbol en Barranca</a>
+                    <a href="canchas.html?deporte=V%C3%B3ley&amp;distrito=Barranca">Canchas de vóley en Barranca</a>
+                    <a href="canchas.html?deporte=B%C3%A1squet&amp;distrito=Barranca">Canchas de básquet en Barranca</a></div>
+                <div><h3><a href="canchas.html?distrito=Supe">Supe</a></h3>
+                    <a href="canchas.html?deporte=F%C3%BAtbol&amp;distrito=Supe">Canchas de fútbol en Supe</a>
+                    <a href="canchas.html?deporte=V%C3%B3ley&amp;distrito=Supe">Canchas de vóley en Supe</a>
+                    <a href="canchas.html?deporte=B%C3%A1squet&amp;distrito=Supe">Canchas de básquet en Supe</a></div>
+                <div><h3><a href="canchas.html?distrito=Puerto%20Supe">Puerto Supe</a></h3>
+                    <a href="canchas.html?deporte=F%C3%BAtbol&amp;distrito=Puerto%20Supe">Canchas de fútbol en Puerto Supe</a>
+                    <a href="canchas.html?deporte=V%C3%B3ley&amp;distrito=Puerto%20Supe">Canchas de vóley en Puerto Supe</a>
+                    <a href="canchas.html?deporte=B%C3%A1squet&amp;distrito=Puerto%20Supe">Canchas de básquet en Puerto Supe</a></div>
+                <div><h3><a href="canchas.html?distrito=Pativilca">Pativilca</a></h3>
+                    <a href="canchas.html?deporte=F%C3%BAtbol&amp;distrito=Pativilca">Canchas de fútbol en Pativilca</a>
+                    <a href="canchas.html?deporte=V%C3%B3ley&amp;distrito=Pativilca">Canchas de vóley en Pativilca</a>
+                    <a href="canchas.html?deporte=B%C3%A1squet&amp;distrito=Pativilca">Canchas de básquet en Pativilca</a></div>
+                <div><h3><a href="canchas.html?distrito=Paramonga">Paramonga</a></h3>
+                    <a href="canchas.html?deporte=F%C3%BAtbol&amp;distrito=Paramonga">Canchas de fútbol en Paramonga</a>
+                    <a href="canchas.html?deporte=V%C3%B3ley&amp;distrito=Paramonga">Canchas de vóley en Paramonga</a>
+                    <a href="canchas.html?deporte=B%C3%A1squet&amp;distrito=Paramonga">Canchas de básquet en Paramonga</a></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== PIE DE PÁGINA ========== -->
+    <footer class="pie">
+        <div class="pie-columnas">
+            <div>
+                <a href="index.html" class="marca">
+                    <img src="public/logo-marca.png" alt="" width="70" height="72" loading="lazy">
+                    <span>FichaBall</span>
+                </a>
+                <p>Busca, reserva y reta en las canchas de tu preferencia.</p>
+            </div>
+            <div>
+                <h4>FichaBall</h4>
+                <a href="contacto.html">Contacto</a>
+                <a href="contacto.html?tipo=local">Publica tu local</a>
+                <a href="ingresar.html">Acceso locales y administrador</a>
+                <a href="reserva.html">Ver mi reserva</a>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <a href="terminos.html">Términos y condiciones</a>
+                <a href="privacidad.html">Política de privacidad</a>
+                <a href="reclamaciones.html">📕 Libro de Reclamaciones</a>
+            </div>
+        </div>
+        <p class="pie-final">© 2026 FichaBall · Barranca, Perú</p>
+    </footer>
+
+    <a href="https://wa.me/51941336811" class="whatsapp" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" fill="#fff"><path d="M16.02 3C9.38 3 4 8.37 4 15c0 2.37.69 4.58 1.88 6.44L4 29l7.76-1.83A12 12 0 0 0 16.02 28C22.65 28 28 22.63 28 16S22.65 3 16.02 3zm0 21.9c-1.78 0-3.44-.5-4.85-1.37l-.35-.2-4.6 1.08 1.1-4.48-.23-.37A9.86 9.86 0 0 1 6.1 15c0-5.46 4.45-9.9 9.92-9.9S25.9 9.54 25.9 15s-4.4 9.9-9.88 9.9zm5.44-7.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg></a>
+
+    <script src="js/datos.js?v=51"></script>
+    <script src="js/config.js?v=51"></script>
+    <script src="js/almacen.js?v=51"></script>
+    <script src="js/comun.js?v=51"></script>
+    <script src="js/canchas.js?v=51"></script>
+</body>
+</html>

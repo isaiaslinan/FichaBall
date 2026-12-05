@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mapa del sitio para Google (RF-74). Cambia https://fichaball.pe por el dominio real.
+     En la versión real se genera solo con todos los locales activos. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://fichaball.pe/</loc></url>
+  <url><loc>https://fichaball.pe/canchas.html</loc></url>
+  <url><loc>https://fichaball.pe/retos.html</loc></url>
+  <url><loc>https://fichaball.pe/eventos.html</loc></url>
+  <url><loc>https://fichaball.pe/ayuda.html</loc></url>
+  <url><loc>https://fichaball.pe/contacto.html</loc></url>
+  <url><loc>https://fichaball.pe/terminos.html</loc></url>
+  <url><loc>https://fichaball.pe/privacidad.html</loc></url>
+  <url><loc>https://fichaball.pe/reclamaciones.html</loc></url>
+  <url><loc>https://fichaball.pe/canchas.html?distrito=Barranca</loc></url>
+  <url><loc>https://fichaball.pe/canchas.html?deporte=F%C3%BAtbol&amp;distrito=Barranca</loc></url>
+  <url><loc>https://fichaball.pe/canchas.html?deporte=V%C3%B3ley&amp;distrito=Barranca</loc></url>
+  <url><loc>https://fichaball.pe/canchas.html?deporte=B%C3%A1squet&amp;distrito=Barranca</loc></url>
+  <url><loc>https://fichaball.pe/canchas.html?distrito=Supe</loc></url>
+  <url><loc>https://fichaball.pe/canchas.html?deporte=F%C3%BAtbol&amp;distrito=Supe</loc></url>
+  <url><loc>https://fichaball.pe/canchas.html?deporte=V%C3%B3ley&amp;distrito=Supe</loc></url>
+  <url><loc>https://fichaball.pe/canchas.html?deporte=B%C3%A1squet&amp;distrito=Supe</loc></url>
+  <url><loc>https://fichaball.pe/canchas.html?distrito=Puerto%20Supe</loc></url>
+  <url><loc>https://fichaball.pe/canchas.html?deporte=F%C3%BAtbol&amp;distrito=Puerto%20Supe</loc></url>
+  <url><loc>https://fichaball.pe/canchas.html?deporte=V%C3%B3ley&amp;distrito=Puerto%20Supe</loc></url>
+  <url><loc>https://fichaball.pe/canchas.html?deporte=B%C3%A1squet&amp;distrito=Puerto%20Supe</loc></url>
+  <url><loc>https://fichaball.pe/canchas.html?distrito=Pativilca</loc></url>
+  <url><loc>https://fichaball.pe/canchas.html?deporte=F%C3%BAtbol&amp;distrito=Pativilca</loc></url>
+  <url><loc>https://fichaball.pe/canchas.html?deporte=V%C3%B3ley&amp;distrito=Pativilca</loc></url>
+  <url><loc>https://fichaball.pe/canchas.html?deporte=B%C3%A1squet&amp;distrito=Pativilca</loc></url>
+  <url><loc>https://fichaball.pe/canchas.html?distrito=Paramonga</loc></url>
+  <url><loc>https://fichaball.pe/canchas.html?deporte=F%C3%BAtbol&amp;distrito=Paramonga</loc></url>
+  <url><loc>https://fichaball.pe/canchas.html?deporte=V%C3%B3ley&amp;distrito=Paramonga</loc></url>
+  <url><loc>https://fichaball.pe/canchas.html?deporte=B%C3%A1squet&amp;distrito=Paramonga</loc></url>
+  <url><loc>https://fichaball.pe/local.html?id=la-bombonera</loc></url>
+  <url><loc>https://fichaball.pe/local.html?id=el-golazo-supe</loc></url>
+  <url><loc>https://fichaball.pe/local.html?id=arena-puerto</loc></url>
+  <url><loc>https://fichaball.pe/local.html?id=pativilca-sport</loc></url>
+  <url><loc>https://fichaball.pe/local.html?id=paramonga-fc</loc></url>
+</urlset>

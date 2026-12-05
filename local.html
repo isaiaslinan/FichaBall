@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local – FichaBall</title>
+    <meta name="description" content="Fotos, precios, servicios y horas libres del local. Reserva tu cancha y paga con Yape en FichaBall.">
+    <!-- Vista previa al compartir por WhatsApp y redes, y dirección oficial para Google (RF-74) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="FichaBall">
+    <meta property="og:title" content="Local – FichaBall">
+    <meta property="og:description" content="Fotos, precios, servicios y horas libres del local. Reserva tu cancha y paga con Yape en FichaBall.">
+    <meta property="og:image" content="https://fichaball.pe/public/logo-marca.png">
+    <meta property="og:locale" content="es_PE">
+    <link rel="canonical" href="https://fichaball.pe/local.html">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="icon" type="image/png" href="public/icons/favicon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="public/icons/apple-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="FichaBall">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="stylesheet" href="estilos.css?v=52">
+</head>
+<body>
+
+    <!-- ========== CABECERA ========== -->
+    <a href="#contenido-principal" class="saltar">Saltar al contenido</a>
+    <header class="cabecera">
+        <a href="index.html" class="marca">
+            <img src="public/logo-marca.png" alt="Logo de FichaBall" width="70" height="72">
+            <span>FichaBall</span>
+        </a>
+        <nav class="menu">
+            <a href="canchas.html">Canchas</a>
+            <a href="retos.html">Retos</a>
+            <a href="eventos.html">Eventos</a>
+            <a href="ayuda.html">Ayuda</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+        <div class="cabecera-acciones">
+            <a href="ingresar.html" class="boton boton-chico">Ingresar</a>
+            <button type="button" class="menu-boton" aria-label="Abrir menú" aria-expanded="false">☰</button>
+        </div>
+    </header>
+
+    <main id="contenido-principal" class="pagina">
+        <a href="canchas.html" class="volver">← Volver a canchas</a>
+
+        <div class="ficha" id="ficha">
+            <!-- ========== DATOS DEL LOCAL (se llenan desde js/datos.js) ========== -->
+            <div class="ficha-cabecera">
+                <div id="local-foto"></div>
+                <div class="galeria" id="local-galeria"></div>
+                <div class="ficha-cabeza">
+                    <div class="tarjeta-etiquetas" id="local-etiquetas" style="margin-top:14px"></div>
+                    <h1 id="local-nombre"></h1>
+                    <p class="texto-suave" id="local-direccion"></p>
+                </div>
+                <div class="acciones">
+                    <a class="boton boton-chico" id="btn-llegar" target="_blank" rel="noopener">🧭 Cómo llegar</a>
+                    <a class="boton boton-chico boton-borde" id="btn-whatsapp" target="_blank" rel="noopener">💬 WhatsApp del local</a>
+                    <button type="button" class="boton boton-chico boton-borde boton-favorito" id="btn-favorito" aria-pressed="false">♡ Guardar</button>
+                </div>
+            </div>
+
+            <div class="ficha-detalles">
+                <div class="caja">
+                    <h2>Sobre el local</h2>
+                    <p class="texto-suave" id="local-descripcion"></p>
+                    <div id="local-videos"></div>
+                </div>
+                <div class="caja">
+                    <h2>Servicios</h2>
+                    <ul class="lista-servicios" id="local-servicios"></ul>
+                </div>
+                <div class="caja">
+                    <h2>Política de cancelación</h2>
+                    <p class="texto-suave" id="local-politica"></p>
+                </div>
+            </div>
+
+            <!-- ========== CALENDARIO Y RESERVA ========== -->
+            <div class="caja" id="reservar">
+                <h2>Reserva tu hora</h2>
+                <div class="pestanas" id="canchas-pestanas"></div>
+                <p class="cancha-info" id="cancha-info"></p>
+                <div class="dias" id="dias"></div>
+                <div class="leyenda">
+                    <span class="l-libre">Libre</span>
+                    <span class="l-apartada">Apartada</span>
+                    <span class="l-ocupada">Ocupada</span>
+                    <span class="l-elegida">Tu elección</span>
+                </div>
+                <div class="horas" id="horas"></div>
+                <div id="aviso-seleccion" aria-live="polite"></div>
+
+                <form class="formulario oculto" id="form-reserva" novalidate>
+                    <div class="resumen" id="resumen"></div>
+                    <label class="campo">Tu nombre
+                        <input type="text" id="r-nombre" name="nombre" autocomplete="name" maxlength="60" placeholder="Ej. Juan Pérez…" required>
+                    </label>
+                    <label class="campo">Tu celular
+                        <input type="tel" id="r-celular" name="celular" autocomplete="tel" inputmode="numeric" placeholder="Ej. 941 336 811…" required>
+                    </label>
+                    <label class="check">
+                        <input type="checkbox" id="r-terminos">
+                        <span>Acepto los <a href="terminos.html" target="_blank" style="color:var(--verde)">términos y condiciones</a> y la <a href="privacidad.html" target="_blank" style="color:var(--verde)">política de privacidad</a>.</span>
+                    </label>
+                    <div id="error-reserva" aria-live="polite"></div>
+                    <button type="submit" class="boton boton-ancho">Apartar y pagar con Yape</button>
+                    <p class="texto-suave" style="font-size:.82rem;text-align:center">Tu hora queda apartada 15 minutos mientras pagas. No necesitas cuenta.</p>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========== PIE DE PÁGINA ========== -->
+    <footer class="pie">
+        <div class="pie-columnas">
+            <div>
+                <a href="index.html" class="marca">
+                    <img src="public/logo-marca.png" alt="" width="70" height="72" loading="lazy">
+                    <span>FichaBall</span>
+                </a>
+                <p>Busca, reserva y reta en las canchas de tu preferencia.</p>
+            </div>
+            <div>
+                <h4>FichaBall</h4>
+                <a href="contacto.html">Contacto</a>
+                <a href="contacto.html?tipo=local">Publica tu local</a>
+                <a href="ingresar.html">Acceso locales y administrador</a>
+                <a href="reserva.html">Ver mi reserva</a>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <a href="terminos.html">Términos y condiciones</a>
+                <a href="privacidad.html">Política de privacidad</a>
+                <a href="reclamaciones.html">📕 Libro de Reclamaciones</a>
+            </div>
+        </div>
+        <p class="pie-final">© 2026 FichaBall · Barranca, Perú</p>
+    </footer>
+
+    <a href="https://wa.me/51941336811" class="whatsapp" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" fill="#fff"><path d="M16.02 3C9.38 3 4 8.37 4 15c0 2.37.69 4.58 1.88 6.44L4 29l7.76-1.83A12 12 0 0 0 16.02 28C22.65 28 28 22.63 28 16S22.65 3 16.02 3zm0 21.9c-1.78 0-3.44-.5-4.85-1.37l-.35-.2-4.6 1.08 1.1-4.48-.23-.37A9.86 9.86 0 0 1 6.1 15c0-5.46 4.45-9.9 9.92-9.9S25.9 9.54 25.9 15s-4.4 9.9-9.88 9.9zm5.44-7.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg></a>
+
+    <script src="js/datos.js?v=51"></script>
+    <script src="js/config.js?v=51"></script>
+    <script src="js/almacen.js?v=51"></script>
+    <script src="js/comun.js?v=51"></script>
+    <script src="js/local.js?v=51"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sin conexión – FichaBall</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="icon" type="image/png" href="public/icons/favicon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="public/icons/apple-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="FichaBall">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="stylesheet" href="estilos.css?v=52">
+</head>
+<body>
+    <!-- Se muestra cuando no hay internet y la página pedida no estaba guardada -->
+    <main class="pagina" style="max-width:520px;text-align:center;padding-top:15vh">
+        <img src="public/logo-marca.png" alt="" width="120" height="120" style="margin:0 auto 12px">
+        <h1 class="pagina-titulo">Sin conexión</h1>
+        <p class="pagina-sub" style="margin:10px auto 22px">No hay internet en este momento. Revisa tu señal y vuelve a intentarlo: tus reservas y tu cuenta siguen guardadas.</p>
+        <button type="button" class="boton" onclick="location.reload()">Reintentar</button>
+    </main>
+</body>
+</html>

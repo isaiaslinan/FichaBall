@@ -1,0 +1,22 @@
+{
+  "name": "fichaball",
+  "version": "0.3.0",
+  "private": true,
+  "description": "FichaBall: reserva y reta en canchas de Barranca (maqueta en HTML, CSS y JavaScript planos, lista para conectar un backend)",
+  "scripts": {
+    "start": "node servir.mjs",
+    "test": "node pruebas/ejecutar.mjs",
+    "test:codigo": "node pruebas/ejecutar.mjs --solo=estatica",
+    "test:pantallas": "node pruebas/ejecutar.mjs --solo=pantallas",
+    "test:flujos": "node pruebas/ejecutar.mjs --solo=flujos",
+    "lint": "eslint js sw.js servir.mjs pruebas"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "eslint": "^9.0.0",
+    "globals": "^15.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
