@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel del administrador – FichaBall</title>
+    <meta name="description" content="Panel del administrador de FichaBall: locales, suscripciones, reportes, mensajes y ajustes.">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="icon" type="image/png" href="public/icons/favicon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="public/icons/apple-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="FichaBall">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="stylesheet" href="estilos.css?v=52">
+</head>
+<body data-panel>
+
+    <!-- ========== CABECERA ========== -->
+    <a href="#contenido-principal" class="saltar">Saltar al contenido</a>
+    <header class="cabecera">
+        <a href="index.html" class="marca">
+            <img src="public/logo-marca.png" alt="Logo de FichaBall" width="70" height="72">
+            <span>FichaBall</span>
+        </a>
+        <nav class="menu">
+            <a href="canchas.html">Canchas</a>
+            <a href="retos.html">Retos</a>
+            <a href="eventos.html">Eventos</a>
+            <a href="ayuda.html">Ayuda</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+        <div class="cabecera-acciones">
+            <a href="ingresar.html" class="boton boton-chico">Ingresar</a>
+            <button type="button" class="menu-boton" aria-label="Abrir menú" aria-expanded="false">☰</button>
+        </div>
+    </header>
+
+    <main id="contenido-principal" class="pagina">
+        <!-- ========== TÍTULO ========== -->
+        <p class="panel-rol" id="panel-rol"></p>
+        <h1 class="pagina-titulo">Administración</h1>
+        <div class="acciones">
+            <button type="button" class="boton boton-chico boton-borde" id="btn-salir">Cerrar sesión</button>
+        </div>
+
+        <nav class="panel-pestanas" id="panel-pestanas" aria-label="Secciones del panel">
+            <a href="#resumen" data-seccion="resumen">📊 Resumen</a>
+            <a href="#locales" data-seccion="locales">🏠 Locales</a>
+            <a href="#suscripciones" data-seccion="suscripciones">⭐ Suscripciones <b class="contador-pestana" id="cuenta-pagos"></b></a>
+            <a href="#reportes" data-seccion="reportes">🚩 Reportes <b class="contador-pestana" id="cuenta-reportes"></b></a>
+            <a href="#mensajes" data-seccion="mensajes">✉️ Mensajes <b class="contador-pestana" id="cuenta-mensajes"></b></a>
+            <a href="#ajustes" data-seccion="ajustes">⚙️ Ajustes</a>
+        </nav>
+
+        <!-- ========== RESUMEN (RF-29) ========== -->
+        <section class="panel-seccion" id="sec-resumen" hidden>
+            <h2 class="panel-subtitulo">Resumen</h2>
+            <div id="resumen-contenido"></div>
+        </section>
+
+        <!-- ========== LOCALES (RF-25, RF-26, RF-27, RN-14) ========== -->
+        <section class="panel-seccion" id="sec-locales" hidden>
+            <h2 class="panel-subtitulo">Locales</h2>
+            <p class="pagina-sub">Un local suspendido deja de verse en la web, pero sus reservas confirmadas se mantienen. Con "Abrir panel" puedes ver y editar cualquier local, sus canchas, reservas y eventos.</p>
+            <div id="lista-locales"></div>
+
+            <form class="caja formulario" id="form-local-nuevo" novalidate style="margin-top:14px">
+                <h2>Crear local y su dueño</h2>
+                <div class="rejilla-2">
+                    <label class="campo">Nombre del local
+                        <input type="text" id="n-nombre" maxlength="60" autocomplete="off">
+                    </label>
+                    <label class="campo">Distrito
+                        <select id="n-distrito"></select>
+                    </label>
+                </div>
+                <label class="campo">Dirección
+                    <input type="text" id="n-direccion" maxlength="120" autocomplete="off">
+                </label>
+                <h3 class="panel-mini">Cuenta del dueño</h3>
+                <div class="rejilla-2">
+                    <label class="campo">Nombre y apellido
+                        <input type="text" id="n-dueno" maxlength="60" autocomplete="off">
+                    </label>
+                    <label class="campo">Celular / WhatsApp
+                        <input type="tel" id="n-celular" inputmode="numeric" autocomplete="off">
+                    </label>
+                </div>
+                <div class="rejilla-2">
+                    <label class="campo">Correo (con este entra)
+                        <input type="email" id="n-correo" autocomplete="off" spellcheck="false">
+                    </label>
+                    <label class="campo">Contraseña temporal
+                        <input type="text" id="n-clave" autocomplete="off" spellcheck="false">
+                    </label>
+                </div>
+                <div id="error-local-nuevo" aria-live="polite"></div>
+                <button class="boton">Crear local</button>
+            </form>
+        </section>
+
+        <!-- ========== SUSCRIPCIONES (RF-49, RF-51, RF-52, RF-60, RN-30 a RN-34) ========== -->
+        <section class="panel-seccion" id="sec-suscripciones" hidden>
+            <h2 class="panel-subtitulo">Suscripciones</h2>
+            <div id="suscripciones-contenido"></div>
+        </section>
+
+        <!-- ========== REPORTES (RF-71, RN-41, RN-43, RN-44) ========== -->
+        <section class="panel-seccion" id="sec-reportes" hidden>
+            <h2 class="panel-subtitulo">Reportes</h2>
+            <p class="pagina-sub">Resuelve cada reporte con una acción. El autor y el reportado reciben un aviso.</p>
+            <div id="lista-reportes"></div>
+            <h3 class="panel-mini" style="margin-top:22px">Reservas sospechosas</h3>
+            <p class="texto-suave" style="font-size:.9rem;margin-bottom:8px">Número de operación o captura de Yape repetidos.</p>
+            <div id="lista-sospechosas"></div>
+        </section>
+
+        <!-- ========== MENSAJES DE CONTACTO Y RECLAMOS (RF-72, RF-94, RN-66) ========== -->
+        <section class="panel-seccion" id="sec-mensajes" hidden>
+            <h2 class="panel-subtitulo">Mensajes</h2>
+            <div id="lista-mensajes"></div>
+            <h3 class="panel-mini" style="margin-top:22px">Libro de Reclamaciones</h3>
+            <div id="lista-reclamos"></div>
+        </section>
+
+        <!-- ========== AJUSTES: LISTAS Y PARÁMETROS (RF-28, 02 sección 8) ========== -->
+        <section class="panel-seccion" id="sec-ajustes" hidden>
+            <div class="ventana-titulo">
+                <h2 class="panel-subtitulo">Ajustes</h2>
+                <p class="pagina-sub">Precios, plazos, distritos y deportes de toda la plataforma.</p>
+            </div>
+            <div class="ventana">
+                <aside class="ventana-lado">
+                    <p class="lado-dato"><span>Distritos</span><strong id="n-distritos">0</strong></p>
+                    <p class="lado-dato"><span>Deportes</span><strong id="n-deportes">0</strong></p>
+                    <p class="lado-estado">Cada fila se abre con un toque</p>
+                </aside>
+                <div class="ventana-lista">
+                <details class="fila-opcion" open>
+                    <summary class="fila-resumen"><span class="fila-icono" aria-hidden="true">🎚️</span><span class="fila-texto"><strong>Parámetros</strong><small>Fin del lanzamiento, precios y plazos</small></span></summary>
+                    <div class="fila-cuerpo">
+            <form class="caja formulario" id="form-ajustes" novalidate>
+                <h2>Parámetros</h2>
+                <div class="rejilla-2">
+                    <label class="campo">Fin del lanzamiento gratis
+                        <input type="date" id="a-lanzamiento">
+                    </label>
+                    <label class="campo">Días de gracia tras vencer
+                        <input type="number" id="a-gracia" min="0" max="30" inputmode="numeric">
+                    </label>
+                </div>
+                <div class="rejilla-2">
+                    <label class="campo">Precio plan Básico (S/ al mes)
+                        <input type="number" id="a-basico" min="1" inputmode="numeric">
+                    </label>
+                    <label class="campo">Precio plan Pro (S/ al mes)
+                        <input type="number" id="a-pro" min="1" inputmode="numeric">
+                    </label>
+                </div>
+                <label class="campo">Horas para que el cliente pueda reportar una devolución no recibida
+                    <input type="number" id="a-devolucion" min="0" max="240" inputmode="numeric">
+                </label>
+                <div class="rejilla-2">
+                    <label class="campo">Minutos para reservar tras aceptar un reto
+                        <input type="number" id="a-plazo-reto" min="1" max="240" inputmode="numeric">
+                    </label>
+                    <label class="campo">Horas mínimas antes del partido para publicar un reto
+                        <input type="number" id="a-anticipacion-reto" min="1" max="48" inputmode="numeric">
+                    </label>
+                </div>
+                <p class="texto-suave" style="font-size:.88rem">Para probar el fin del lanzamiento, pon una fecha pasada: los locales que no pagaron entrarán en gracia u ocultos.</p>
+                <div id="error-ajustes" aria-live="polite"></div>
+                <div class="acciones" style="margin:0">
+                    <button class="boton">Guardar parámetros</button>
+                    <button type="button" class="boton boton-borde" id="a-restablecer">Volver a los valores iniciales</button>
+                </div>
+            </form>
+                    </div>
+                </details>
+
+                <details class="fila-opcion">
+                    <summary class="fila-resumen"><span class="fila-icono" aria-hidden="true">📍</span><span class="fila-texto"><strong>Distritos</strong><small>Dónde funciona FichaBall</small></span></summary>
+                    <div class="fila-cuerpo">
+            <div class="caja">
+                <h2>Distritos</h2>
+                <div class="intereses" id="lista-distritos"></div>
+                <form class="fila-agregar" id="form-distrito" novalidate>
+                    <label class="campo">Nuevo distrito
+                        <input type="text" id="a-distrito" maxlength="40" autocomplete="off">
+                    </label>
+                    <button class="boton boton-chico">Agregar</button>
+                </form>
+            </div>
+                    </div>
+                </details>
+
+                <details class="fila-opcion">
+                    <summary class="fila-resumen"><span class="fila-icono" aria-hidden="true">⚽</span><span class="fila-texto"><strong>Deportes</strong><small>Formatos y categorías de cada deporte</small></span></summary>
+                    <div class="fila-cuerpo">
+            <div class="caja">
+                <h2>Deportes</h2>
+                <div id="lista-deportes"></div>
+                <form class="formulario" id="form-deporte" novalidate style="margin-top:10px">
+                    <div class="rejilla-2">
+                        <label class="campo">Nuevo deporte
+                            <input type="text" id="a-deporte" maxlength="30" autocomplete="off" placeholder="Ej. Futsal…">
+                        </label>
+                        <label class="campo">Formatos (separados por coma)
+                            <input type="text" id="a-formatos" autocomplete="off" placeholder="Ej. 5 vs 5, 6 vs 6…">
+                        </label>
+                    </div>
+                    <fieldset class="campo">
+                        <legend>Categorías que existen en este deporte (RN-65)</legend>
+                        <div class="checks" id="a-categorias"></div>
+                    </fieldset>
+                    <div id="error-deporte" aria-live="polite"></div>
+                    <button class="boton boton-chico">Agregar deporte</button>
+                </form>
+            </div>
+                    </div>
+                </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== VENTANA PARA FORMULARIOS ========== -->
+    <div class="modal oculto" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+        <div class="modal-caja modal-ancha" id="modal-caja"></div>
+    </div>
+
+    <!-- ========== PIE DE PÁGINA ========== -->
+    <footer class="pie">
+        <div class="pie-columnas">
+            <div>
+                <a href="index.html" class="marca">
+                    <img src="public/logo-marca.png" alt="" width="70" height="72" loading="lazy">
+                    <span>FichaBall</span>
+                </a>
+                <p>Busca, reserva y reta en las canchas de tu preferencia.</p>
+            </div>
+            <div>
+                <h4>FichaBall</h4>
+                <a href="contacto.html">Contacto</a>
+                <a href="contacto.html?tipo=local">Publica tu local</a>
+                <a href="ingresar.html">Acceso locales y administrador</a>
+                <a href="reserva.html">Ver mi reserva</a>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <a href="terminos.html">Términos y condiciones</a>
+                <a href="privacidad.html">Política de privacidad</a>
+                <a href="reclamaciones.html">📕 Libro de Reclamaciones</a>
+            </div>
+        </div>
+        <p class="pie-final">© 2026 FichaBall · Barranca, Perú</p>
+    </footer>
+
+    <script src="js/datos.js?v=51"></script>
+    <script src="js/config.js?v=51"></script>
+    <script src="js/almacen.js?v=51"></script>
+    <script src="js/comun.js?v=51"></script>
+    <script src="js/admin.js?v=51"></script>
+</body>
+</html>

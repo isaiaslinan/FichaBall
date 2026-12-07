@@ -1,0 +1,24 @@
+{
+    "name": "FichaBall – Reserva canchas en Barranca",
+    "short_name": "FichaBall",
+    "description": "Busca, reserva y reta en las canchas de Barranca, Supe, Puerto Supe, Pativilca y Paramonga.",
+    "lang": "es-PE",
+    "id": "./index.html",
+    "start_url": "./index.html?desde=app",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#121212",
+    "theme_color": "#0a0a0a",
+    "categories": ["sports"],
+    "icons": [
+        { "src": "public/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+        { "src": "public/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+        { "src": "public/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    ],
+    "shortcuts": [
+        { "name": "Buscar canchas", "url": "canchas.html", "icons": [{ "src": "public/icons/icon-192.png", "sizes": "192x192" }] },
+        { "name": "Retos", "url": "retos.html", "icons": [{ "src": "public/icons/icon-192.png", "sizes": "192x192" }] },
+        { "name": "Mi cuenta", "url": "cuenta.html", "icons": [{ "src": "public/icons/icon-192.png", "sizes": "192x192" }] }
+    ]
+}

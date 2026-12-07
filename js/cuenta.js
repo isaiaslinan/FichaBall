@@ -3,6 +3,7 @@
 const $ = (id) => document.getElementById(id);
 
 if (!usuarioActual()) location.replace("ingresar.html?volver=cuenta.html");
+else if (panelDe(usuarioActual())) location.replace(panelDe(usuarioActual()));
 
 function pintarDatos() {
     const u = usuarioActual();
@@ -16,6 +17,8 @@ function pintarDatos() {
                 <br><button type="button" class="boton boton-chico" id="btn-verificar" style="margin-top:8px">Verificar correo</button>
             </p>`}`;
     // Maqueta: en la versión real se envía un enlace o código al correo (RN-62)
+    $("estado-cuenta").textContent = u.correoVerificado ? "✔ Correo verificado" : "Falta verificar tu correo";
+    $("estado-cuenta").classList.toggle("pendiente-verificar", !u.correoVerificado);
     $("btn-verificar")?.addEventListener("click", () => {
         actualizarUsuario({ correoVerificado: true });
         pintarDatos();
@@ -27,10 +30,11 @@ function pintarReservas() {
     const mias = reservasActualizadas()
         .filter((r) => r.correo === u.correo || (u.celular && r.celular === u.celular))
         .sort((a, b) => (b.fecha + b.desde).localeCompare(a.fecha + a.desde));
+    $("n-reservas").textContent = mias.length;
     $("mis-reservas").innerHTML = mias.length
         ? mias.map((r) => `
             <a href="reserva.html?codigo=${r.codigo}" class="fila-dato">
-                <span><strong>${esc(buscarLocal(r.localId).nombre)}</strong><br><span class="texto-suave">${fechaTexto(r.fecha)} · ${rangoTexto(r.desde, r.hasta)}</span></span>
+                <span><strong>${esc(buscarLocal(r.localId).nombre)}</strong><br><span class="texto-suave">${fechaTexto(r.fecha)} · ${textoHoras(r)}</span></span>
                 <span class="estado estado-${r.estado}" style="align-self:center">${r.estado}</span>
             </a>`).join("")
         : `<p class="texto-suave">Todavía no tienes reservas. <a href="canchas.html" style="color:var(--verde)">Busca una cancha</a>.</p>`;
@@ -38,6 +42,7 @@ function pintarReservas() {
 
 function pintarFavoritos() {
     const favs = usuarioActual().favoritos.map(buscarLocal).filter(Boolean);
+    $("n-favoritas").textContent = favs.length;
     $("mis-favoritos").innerHTML = favs.length
         ? favs.map((l) => tarjetaLocal(l)).join("")
         : `<p class="texto-suave" style="grid-column:1/-1">Toca ♡ en la ficha de un local para guardarlo aquí.</p>`;
@@ -54,6 +59,7 @@ llenarCategorias();
 
 function pintarIntereses() {
     const lista = usuarioActual().intereses;
+    $("n-alertas").textContent = lista.length;
     $("mis-intereses").innerHTML = lista.length
         ? lista.map((i, n) => `
             <span class="interes">${esc(i.deporte)}${i.categoria ? " " + esc(i.categoria).toLowerCase() : ""} en ${esc(i.distrito)}
@@ -79,6 +85,18 @@ $("mis-intereses").addEventListener("click", (e) => {
     pintarIntereses();
 });
 
+// Avisos de confirmaciones, rechazos, devoluciones y alertas (02, sección 10)
+function pintarNotificaciones() {
+    const avisos = avisosDe(usuarioActual()).slice(0, 10);
+    $("mis-notificaciones").innerHTML = avisos.length
+        ? avisos.map((a) => `
+            <a class="fila-dato" href="${esc(a.enlace || "#")}">
+                <span>${esc(a.texto)}</span>
+                <span class="texto-suave" style="white-space:nowrap">${new Date(a.fecha).toLocaleDateString("es-PE", { day: "numeric", month: "short" })}</span>
+            </a>`).join("")
+        : `<p class="texto-suave">No tienes notificaciones. Aquí verás tus confirmaciones de reserva y los campeonatos que coincidan con tus alertas.</p>`;
+}
+
 $("btn-salir").addEventListener("click", () => {
     cerrarSesion();
     location.href = "index.html";
@@ -92,4 +110,5 @@ if (usuarioActual()) {
     pintarReservas();
     pintarFavoritos();
     pintarIntereses();
+    pintarNotificaciones();
 }

@@ -2,14 +2,38 @@
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
-const local = buscarLocal(params.get("id")) || LOCALES[0];
+// Un local suspendido u oculto por falta de pago no se puede ver ni reservar (RN-14, RN-32)
+const pedido = buscarLocal(params.get("id"));
+if (pedido && !localVisible(pedido)) {
+    document.getElementById("ficha").innerHTML = `<div class="vacio">Este local no está disponible en este momento.<br><br><a class="boton" href="canchas.html">Ver otras canchas</a></div>`;
+    throw new Error("Local no disponible");
+}
+const local = pedido || LOCALES[0];
 
-let cancha = local.canchas.find((c) => params.get("deporte") && c.deportes[params.get("deporte")]) || local.canchas[0];
-let fecha = params.get("fecha") && params.get("fecha") >= hoyISO() ? params.get("fecha") : hoyISO();
-let seleccion = []; // horas seguidas elegidas, ej. [19, 20]
+// Reserva para un reto (RN-21): misma fecha, hora, deporte y formato del reto, antes del plazo (RN-20)
+const reto = (() => {
+    const id = params.get("reto");
+    if (!id) return null;
+    const r = retosActualizados().find((x) => x.id === id);
+    const u = usuarioActual();
+    return r && u && r.creador === u.correo && r.estado === "aceptado" && Date.now() < r.limite && r.distrito === local.distrito ? r : null;
+})();
+const canchasValidas = reto ? local.canchas.filter((c) => c.deportes[reto.deporte]?.includes(reto.formato)) : local.canchas;
+
+let cancha = canchasValidas.find((c) => c.id === params.get("cancha")) ||
+    canchasValidas.find((c) => params.get("deporte") && c.deportes[params.get("deporte")]) || canchasValidas[0] || local.canchas[0];
+let fecha = reto ? reto.fecha : params.get("fecha") && params.get("fecha") >= hoyISO() ? params.get("fecha") : hoyISO();
+let seleccion = []; // horas elegidas, seguidas o separadas, ej. [9, 21]
 
 // ---------- Datos del local ----------
-document.title = `${local.nombre} – Fuchiball`;
+document.title = `${local.nombre} – FichaBall`;
+// Título, descripción y vista previa propios de cada local (RF-74)
+const resumenLocal = `${local.nombre} en ${local.distrito}: ${deportesDeLocal(local).join(", ").toLowerCase()} desde ${soles(precioDesde(local))} la hora. Reserva y paga con Yape.`;
+document.querySelector('meta[name="description"]').content = resumenLocal;
+document.querySelector('meta[property="og:title"]').content = document.title;
+document.querySelector('meta[property="og:description"]').content = resumenLocal;
+document.querySelector('link[rel="canonical"]').href = `${SITIO}/local.html?id=${local.id}`;
+medir("vista_local", { local: local.id });
 $("local-foto").innerHTML = fotoLocal(local, "foto-grande");
 $("local-nombre").textContent = local.nombre;
 $("local-direccion").textContent = `📍 ${local.direccion}`;
@@ -17,7 +41,7 @@ $("local-descripcion").textContent = local.descripcion;
 $("local-politica").textContent = local.politica;
 $("local-servicios").innerHTML = local.servicios.map((s) => `<li>✓ ${esc(s)}</li>`).join("");
 $("btn-llegar").href = enlaceComoLlegar(local);
-$("btn-whatsapp").href = enlaceWhatsApp(local.whatsapp, `Hola, vi ${local.nombre} en Fuchiball y tengo una consulta.`);
+$("btn-whatsapp").href = enlaceWhatsApp(local.whatsapp, `Hola, vi ${local.nombre} en FichaBall y tengo una consulta.`);
 
 const etiquetas = [];
 if (local.verificado) etiquetas.push(`<span class="etiqueta" style="background:var(--verde-oscuro)">✔ Local verificado</span>`);
@@ -25,7 +49,14 @@ if (local.destacado) etiquetas.push(`<span class="etiqueta etiqueta-destacado">D
 if (tienePromo(local)) etiquetas.push(`<span class="etiqueta etiqueta-promo">Horas PROMO</span>`);
 $("local-etiquetas").innerHTML = etiquetas.join("");
 
-if (local.videos.length) {
+// Galería: las fotos que sube el dueño, en el orden que él eligió (RF-18)
+if (local.fotos?.length > 1 && !local.contenidoOculto) {
+    $("local-galeria").innerHTML = local.fotos
+        .map((src, i) => `<img src="${src}" alt="Foto ${i + 1} de ${esc(local.nombre)}" loading="lazy">`)
+        .join("");
+}
+
+if (local.videos.length && !local.contenidoOculto) {
     $("local-videos").innerHTML = `<p style="margin-top:10px">🎬 Videos: ${local.videos
         .map((v) => `<a href="${esc(v)}" target="_blank" rel="noopener" style="color:var(--verde)">ver video</a>`)
         .join(" · ")}</p>`;
@@ -56,7 +87,7 @@ if (usuario) {
 
 // ---------- Pestañas de canchas ----------
 function pintarPestanas() {
-    $("canchas-pestanas").innerHTML = local.canchas
+    $("canchas-pestanas").innerHTML = canchasValidas
         .map((c) => `<button type="button" class="pestana ${c.id === cancha.id ? "activa" : ""}" data-id="${c.id}">${esc(c.nombre)}</button>`)
         .join("");
     const deportes = Object.entries(cancha.deportes).map(([d, f]) => `${d} ${f.join(" / ")}`).join(" · ");
@@ -71,11 +102,12 @@ $("canchas-pestanas").addEventListener("click", (e) => {
     pintarTodo();
 });
 
-// ---------- Días (hoy + 14) ----------
+// ---------- Días (hoy + los días que permite el local, RN-04) ----------
 function pintarDias() {
     let html = "";
-    for (let i = 0; i <= ANTICIPACION_MAX_DIAS; i++) {
+    for (let i = 0; i <= (local.anticipacionMax ?? ANTICIPACION_MAX_DIAS); i++) {
         const iso = sumarDias(hoyISO(), i);
+        if (reto && iso !== reto.fecha) continue; // para un reto solo vale su fecha
         const d = desdeISO(iso);
         const nombre = i === 0 ? "Hoy" : i === 1 ? "Mañ" : DIAS_CORTOS[d.getDay()];
         html += `<button type="button" class="dia ${iso === fecha ? "activo" : ""}" data-fecha="${iso}"><small>${nombre}</small><strong>${d.getDate()}</strong></button>`;
@@ -96,9 +128,10 @@ $("dias").addEventListener("click", (e) => {
 function pintarHoras() {
     let html = "";
     for (let h = cancha.abre; h < cancha.cierra; h++) {
-        const tarifa = precioHora(cancha, h);
+        const tarifa = precioHora(cancha, h, fecha);
         if (!tarifa) continue;
-        const estado = estadoBloque(cancha, fecha, h);
+        // para un reto solo se puede elegir la hora del reto
+        const estado = reto && h !== reto.hora ? "pasada" : estadoBloque(cancha, fecha, h);
         const elegida = seleccion.includes(h);
         const texto = { libre: soles(tarifa.precio), apartada: "Apartada", ocupada: "Ocupada", pasada: "No disponible" }[estado];
         html += `
@@ -117,16 +150,13 @@ $("horas").addEventListener("click", (e) => {
     const h = Number(b.dataset.h);
     $("aviso-seleccion").innerHTML = "";
 
-    if (!seleccion.length || seleccion.includes(h)) {
-        seleccion = seleccion.length === 1 && seleccion[0] === h ? [] : [h];
-    } else if (h === seleccion[seleccion.length - 1] + 1 || h === seleccion[0] - 1) {
-        if (seleccion.length >= MAX_HORAS_RESERVA) {
-            $("aviso-seleccion").innerHTML = `<p class="aviso aviso-alerta">Puedes reservar máximo ${MAX_HORAS_RESERVA} horas seguidas.</p>`;
-        } else {
-            seleccion = [...seleccion, h].sort((a, b) => a - b);
-        }
+    // se puede elegir cualquier hora libre, seguida o separada (por ejemplo una en la mañana y otra en la noche)
+    if (seleccion.includes(h)) {
+        seleccion = seleccion.filter((x) => x !== h); // tocarla otra vez la quita
+    } else if (seleccion.length >= MAX_HORAS_RESERVA) {
+        $("aviso-seleccion").innerHTML = `<p class="aviso aviso-alerta">Puedes reservar máximo ${MAX_HORAS_RESERVA} horas en una reserva. Quita una para elegir otra.</p>`;
     } else {
-        seleccion = [h]; // no es seguida: empieza una nueva selección
+        seleccion = [...seleccion, h].sort((a, b) => a - b);
     }
     pintarHoras();
     pintarResumen();
@@ -134,9 +164,7 @@ $("horas").addEventListener("click", (e) => {
 
 // ---------- Resumen y monto (RN-12, RF-36) ----------
 function calcularMontos() {
-    const total = seleccion.reduce((s, h) => s + precioHora(cancha, h).precio, 0);
-    const adelanto = Math.ceil((total * local.adelanto) / 100);
-    return { total, adelanto, saldo: total - adelanto };
+    return calcularMontosReserva(local, cancha, fecha, seleccion);
 }
 
 function pintarResumen() {
@@ -145,11 +173,9 @@ function pintarResumen() {
         return;
     }
     const { total, adelanto, saldo } = calcularMontos();
-    const desde = seleccion[0];
-    const hasta = seleccion[seleccion.length - 1] + 1;
     $("resumen").innerHTML = `
-        <div><span>${esc(cancha.nombre)} · ${fechaTexto(fecha)}</span><span>${rangoTexto(desde, hasta)}</span></div>
-        ${seleccion.map((h) => `<div class="texto-suave"><span>${horaTexto(h)}${precioHora(cancha, h).promo ? " (promo)" : ""}</span><span>${soles(precioHora(cancha, h).precio)}</span></div>`).join("")}
+        <div><span>${esc(cancha.nombre)} · ${fechaTexto(fecha)}</span><span>${textoHoras({ horas: seleccion })}</span></div>
+        ${seleccion.map((h) => { const t = precioHora(cancha, h, fecha); return `<div class="texto-suave"><span>${horaTexto(h)}${t.promo ? " (promo)" : ""}</span><span>${soles(t.precio)}</span></div>`; }).join("")}
         <div class="total"><span>Total</span><span>${soles(total)}</span></div>
         ${local.adelanto < 100
             ? `<div><span>Pagas ahora por Yape (${local.adelanto} %)</span><strong>${soles(adelanto)}</strong></div>
@@ -169,50 +195,38 @@ $("form-reserva").addEventListener("submit", (e) => {
     };
     $("error-reserva").innerHTML = "";
 
+    // sin horas elegidas no se puede apartar nada (el formulario ya está oculto, esto lo asegura por dentro)
+    if (!seleccion.length) return error("Elige al menos una hora libre para apartar.");
+
+    // Permisos (02, sección 3): el dueño y su encargado no reservan; usan "Bloquear hora" en su panel
+    if (esPersonalDeLocal(usuarioActual())) return error("Tu cuenta es de un local: para apartar una hora a mano usa «Bloquear» en tu agenda del panel.");
+
     const nombre = $("r-nombre").value.trim();
     const celular = normalizarCelular($("r-celular").value);
     if (nombre.length < 3) return error("Escribe tu nombre para que el local sepa quién reservó.", "r-nombre");
     if (!celular) return error("Escribe un celular de 9 dígitos que empiece con 9, por ejemplo 941 336 811.", "r-celular");
     if (!$("r-terminos").checked) return error("Marca la casilla para aceptar los términos y la política de privacidad.", "r-terminos");
 
-    // RN-09: máximo 2 reservas apartadas o pendientes por celular
-    const activas = reservasActualizadas().filter((r) => r.celular === celular && ["apartada", "pendiente"].includes(r.estado));
-    if (activas.length >= MAX_PENDIENTES) {
-        return error(`Este celular ya tiene ${MAX_PENDIENTES} reservas sin confirmar. Termina de pagarlas o espera a que el dueño responda.`);
+    const res = apartarReserva({ local, cancha, fecha, horas: seleccion, nombre, celular, reto });
+    if (!res.ok) {
+        if (res.motivo === "celular_bloqueado") return error("Este celular no puede reservar en este local. Si crees que es un error, escríbele al local por WhatsApp.", "r-celular");
+        if (res.motivo === "limite_pendientes") return error(`Este celular ya tiene ${MAX_PENDIENTES} reservas sin confirmar. Termina de pagarlas o espera a que el dueño responda.`);
+        if (res.motivo === "hora_ocupada") {
+            seleccion = [];
+            pintarHoras();
+            pintarResumen();
+            return $("aviso-seleccion").innerHTML = `<p class="aviso aviso-error">Esta hora acaba de ocuparse. Elige otra.</p>`;
+        }
+        return error("Elige al menos una hora libre para apartar.");
     }
-
-    // RN-03: volver a comprobar que las horas siguen libres justo antes de apartar
-    if (seleccion.some((h) => estadoBloque(cancha, fecha, h) !== "libre")) {
-        seleccion = [];
-        pintarHoras();
-        pintarResumen();
-        return $("aviso-seleccion").innerHTML = `<p class="aviso aviso-error">Esta hora acaba de ocuparse. Elige otra.</p>`;
-    }
-
-    const { total, adelanto, saldo } = calcularMontos();
-    const ahora = Date.now();
-    const reserva = {
-        codigo: nuevoCodigo(),
-        localId: local.id,
-        canchaId: cancha.id,
-        canchaNombre: cancha.nombre,
-        fecha,
-        desde: seleccion[0],
-        hasta: seleccion[seleccion.length - 1] + 1,
-        total, adelanto, saldo,
-        porcentaje: local.adelanto,
-        nombre, celular,
-        correo: usuarioActual()?.correo || null,
-        terminos: { version: VERSION_TERMINOS, aceptado: new Date().toISOString() },
-        estado: "apartada",
-        creada: ahora,
-        vence: ahora + PLAZO_APARTADO_MIN * 60 * 1000,
-    };
-    const lista = reservasActualizadas();
-    lista.push(reserva);
-    guardarReservas(lista);
-    location.href = `reserva.html?codigo=${reserva.codigo}`;
+    location.href = `reserva.html?codigo=${res.reserva.codigo}`;
 });
+
+if (reto) {
+    $("reservar").insertAdjacentHTML("afterbegin", `<p class="aviso aviso-alerta" style="margin-top:0">🤝 Reservando para tu reto contra <strong>${esc(reto.rivalNombre)}</strong>: ${fechaTexto(reto.fecha)} a las ${horaTexto(reto.hora)}. Sube tu captura antes de las ${new Date(reto.limite).toLocaleTimeString("es-PE", { hour: "numeric", minute: "2-digit" })}.</p>`);
+} else if (params.get("reto")) {
+    $("reservar").insertAdjacentHTML("afterbegin", `<p class="aviso aviso-error" style="margin-top:0">Este reto ya no se puede reservar aquí (venció el plazo, cambió de estado o es de otro distrito). Revisa <a href="equipos.html#mis-retos" style="text-decoration:underline">Mis retos</a>.</p>`);
+}
 
 function pintarTodo() {
     pintarPestanas();

@@ -1,5 +1,5 @@
 // =====================================================================
-// DATOS DE EJEMPLO DE FUCHIBALL
+// DATOS DE EJEMPLO DE FICHABALL
 // Estos locales, retos y eventos son inventados para probar la maqueta.
 // Cuando exista la base de datos (Supabase) se reemplazan por los reales.
 // Puedes cambiar nombres, precios, direcciones, etc. aquí mismo.
@@ -33,10 +33,11 @@ const LOCALES = [
         verificado: true,
         destacado: true,
         color: "#0b6b45",
+        fotos: ["imagenes/modelo1.jpg"],
         descripcion: "Dos canchas de grass sintético con iluminación LED, a dos cuadras de la plaza de Barranca.",
         servicios: ["Estacionamiento", "Vestuario / ducha", "Baños", "Venta de bebidas", "Alquiler de pelota y chalecos"],
         politica: "Puedes cancelar hasta 6 horas antes y te devolvemos el adelanto por Yape. Después de eso no hay devolución.",
-        videos: ["https://www.tiktok.com/@fuchiball"],
+        videos: ["https://www.tiktok.com/@fichaball"],
         reservasMes: 128,
         canchas: [
             {
@@ -71,6 +72,7 @@ const LOCALES = [
         verificado: true,
         destacado: false,
         color: "#1d6fa5",
+        fotos: ["imagenes/modelo2.jpg"],
         descripcion: "Losa techada multiuso: fútbol 5 y vóley. Ideal para jugar de noche o al mediodía sin sol.",
         servicios: ["Baños", "Venta de bebidas", "Tribuna"],
         politica: "Cancelaciones con 12 horas de anticipación. Escríbenos por WhatsApp para coordinar la devolución.",
@@ -78,7 +80,7 @@ const LOCALES = [
         reservasMes: 74,
         canchas: [
             {
-                id: "golazo-1", nombre: "Losa techada", deportes: { "Fútbol": ["5 vs 5"], "Vóley": ["6 vs 6", "4 vs 4"] },
+                id: "golazo-1", nombre: "Cancha 1", deportes: { "Fútbol": ["5 vs 5"], "Vóley": ["6 vs 6", "4 vs 4"] },
                 superficie: "Losa de cemento", techada: true, luz: true, abre: 9, cierra: 23,
                 tarifas: [
                     { desde: 9, hasta: 18, precio: 45 },
@@ -107,7 +109,7 @@ const LOCALES = [
         reservasMes: 31,
         canchas: [
             {
-                id: "arena-1", nombre: "Cancha de arena", deportes: { "Vóley": ["4 vs 4", "6 vs 6"] },
+                id: "arena-1", nombre: "Cancha 1", deportes: { "Vóley": ["4 vs 4", "6 vs 6"] },
                 superficie: "Arena", techada: false, luz: true, abre: 8, cierra: 22,
                 tarifas: [
                     { desde: 8, hasta: 16, precio: 30 },
@@ -129,14 +131,15 @@ const LOCALES = [
         verificado: true,
         destacado: false,
         color: "#7a3fa0",
+        fotos: ["imagenes/modelo3.jpg"],
         descripcion: "Coliseo con parquet para básquet y vóley, y una cancha de fútbol 6 al aire libre.",
         servicios: ["Estacionamiento", "Vestuario / ducha", "Baños", "Tribuna"],
         politica: "Cancela hasta 4 horas antes y te devolvemos el adelanto.",
-        videos: ["https://www.youtube.com/@fuchiball"],
+        videos: ["https://www.youtube.com/@fichaball"],
         reservasMes: 55,
         canchas: [
             {
-                id: "pativilca-1", nombre: "Coliseo", deportes: { "Básquet": ["5 vs 5", "3 vs 3"], "Vóley": ["6 vs 6"] },
+                id: "pativilca-1", nombre: "Cancha 1", deportes: { "Básquet": ["5 vs 5", "3 vs 3"], "Vóley": ["6 vs 6"] },
                 superficie: "Parquet", techada: true, luz: true, abre: 7, cierra: 23,
                 tarifas: [
                     { desde: 7, hasta: 13, precio: 60 },
@@ -145,7 +148,7 @@ const LOCALES = [
                 ],
             },
             {
-                id: "pativilca-2", nombre: "Cancha exterior", deportes: { "Fútbol": ["6 vs 6", "5 vs 5"] },
+                id: "pativilca-2", nombre: "Cancha 2", deportes: { "Fútbol": ["6 vs 6", "5 vs 5"] },
                 superficie: "Grass sintético", techada: false, luz: false, abre: 7, cierra: 18,
                 tarifas: [{ desde: 7, hasta: 18, precio: 50 }],
             },
@@ -171,7 +174,7 @@ const LOCALES = [
         reservasMes: 42,
         canchas: [
             {
-                id: "paramonga-1", nombre: "Cancha principal", deportes: { "Fútbol": ["7 vs 7", "6 vs 6"] },
+                id: "paramonga-1", nombre: "Cancha 1", deportes: { "Fútbol": ["7 vs 7", "6 vs 6"] },
                 superficie: "Grass sintético", techada: true, luz: true, abre: 8, cierra: 24,
                 tarifas: [
                     { desde: 8, hasta: 18, precio: 60 },

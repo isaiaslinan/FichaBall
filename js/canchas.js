@@ -42,6 +42,26 @@ if ([...document.querySelectorAll("#filtros details select, #filtros details inp
     document.querySelector(".filtros-extra").open = true;
 }
 
+// ---------- Título y descripción propios para Google y WhatsApp (RF-74) ----------
+// Ej. canchas.html?deporte=Fútbol&distrito=Supe → "Canchas de fútbol en Supe"
+function actualizarTitulo() {
+    const dep = $("f-deporte").value;
+    const dis = $("f-distrito").value;
+    const titulo = `Canchas${dep ? ` de ${dep.toLowerCase()}` : ""}${dis ? ` en ${dis}` : ""}`;
+    const descripcion = `${titulo === "Canchas" ? "Canchas de fútbol, vóley y básquet en la provincia de Barranca" : titulo}: precios por hora, horas libres hoy y reserva con Yape en FichaBall.`;
+    $("titulo-canchas").textContent = titulo;
+    document.title = `${titulo} – FichaBall`;
+    document.querySelector('meta[name="description"]').content = descripcion;
+    document.querySelector('meta[property="og:title"]').content = `${titulo} – FichaBall`;
+    document.querySelector('meta[property="og:description"]').content = descripcion;
+    const url = new URL(`${SITIO}/canchas.html`);
+    if (dep) url.searchParams.set("deporte", dep);
+    if (dis) url.searchParams.set("distrito", dis);
+    document.querySelector('link[rel="canonical"]').href = url.href;
+}
+actualizarTitulo();
+$("filtros").addEventListener("change", actualizarTitulo);
+
 // Atajos "Libre ahora" y "Hoy en la noche" (RF-31)
 let ventana = null; // rango de horas a buscar { desde, hasta }
 const atajo = params.get("atajo");
@@ -104,7 +124,7 @@ function mostrar() {
         const hasta = f.hora !== null ? f.hora + 1 : ventana ? ventana.hasta : 24;
         let libres = canchas.flatMap((c) =>
             horasLibres(c, f.fecha, desde, hasta).filter((h) => {
-                const t = precioHora(c, h);
+                const t = precioHora(c, h, f.fecha);
                 return (!f.precio || t.precio <= f.precio) && (!f.promo || t.promo);
             })
         );
@@ -116,11 +136,15 @@ function mostrar() {
     });
 
     const orden = $("f-orden").value;
+    // RN-35: entre varios locales Pro destacados, el orden rota en cada búsqueda
+    const turno = new Map(resultados.map((r) => [r.local.id, Math.random()]));
     resultados.sort((a, b) => {
         if (orden === "precio") return precioDesde(a.local, f.deporte) - precioDesde(b.local, f.deporte);
         if (orden === "reservas") return b.local.reservasMes - a.local.reservasMes;
+        if (orden === "cerca" && miUbicacion) return distanciaKm(a.local) - distanciaKm(b.local);
         // Recomendados: locales Pro destacados primero (RN-35), luego verificados y más reservados
-        return (b.local.destacado - a.local.destacado) || (b.local.verificado - a.local.verificado) || (b.local.reservasMes - a.local.reservasMes);
+        return (b.local.destacado - a.local.destacado) || (a.local.destacado && b.local.destacado ? turno.get(a.local.id) - turno.get(b.local.id) : 0) ||
+            (b.local.verificado - a.local.verificado) || (b.local.reservasMes - a.local.reservasMes);
     });
 
     // La dirección guarda los filtros, así se puede compartir o recargar la búsqueda
@@ -136,6 +160,7 @@ function mostrar() {
     if ($("f-orden").value !== "recomendado") url.set("orden", $("f-orden").value);
     history.replaceState(null, "", url.toString() ? `?${url}` : location.pathname);
 
+    medir("busqueda", { distrito: f.distrito, deporte: f.deporte, resultados: resultados.length });
     $("contador-resultados").textContent = `${resultados.length} ${resultados.length === 1 ? "local" : "locales"} · ${fechaTexto(f.fecha)}`;
     $("resultados").innerHTML = resultados.length
         ? resultados.map((r) => tarjetaLocal(r.local, { deporte: f.deporte, fecha: f.fecha, libres: r.libres })).join("")
@@ -152,6 +177,37 @@ $("filtros").addEventListener("change", (e) => {
     mostrar();
 });
 $("filtros").addEventListener("submit", (e) => e.preventDefault());
-$("f-orden").addEventListener("change", mostrar);
+
+// ---------- Ordenar por cercanía (RF-32): pide la ubicación una sola vez ----------
+let miUbicacion = null;
+
+function distanciaKm(local) {
+    const rad = (g) => (g * Math.PI) / 180;
+    const dLat = rad(local.lat - miUbicacion.lat);
+    const dLng = rad(local.lng - miUbicacion.lng);
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(rad(miUbicacion.lat)) * Math.cos(rad(local.lat)) * Math.sin(dLng / 2) ** 2;
+    return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+$("f-orden").addEventListener("change", () => {
+    if ($("f-orden").value !== "cerca" || miUbicacion) return mostrar();
+    if (!navigator.geolocation) {
+        $("aviso-atajo").innerHTML = `<p class="aviso aviso-alerta">Tu navegador no permite saber tu ubicación. Elige un distrito para ver las canchas cercanas.</p>`;
+        return mostrar();
+    }
+    $("aviso-atajo").innerHTML = `<p class="aviso aviso-info">📍 Buscando tu ubicación…</p>`;
+    navigator.geolocation.getCurrentPosition(
+        (pos) => {
+            miUbicacion = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+            $("aviso-atajo").innerHTML = "";
+            mostrar();
+        },
+        () => {
+            $("aviso-atajo").innerHTML = `<p class="aviso aviso-alerta">No pudimos saber tu ubicación. Permite el acceso en tu navegador o elige un distrito.</p>`;
+            mostrar();
+        },
+        { timeout: 8000 }
+    );
+});
 
 mostrar();

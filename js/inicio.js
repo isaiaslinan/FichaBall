@@ -14,9 +14,11 @@ document.getElementById("destacadas").innerHTML = destacadas
     .join("");
 
 // Junto a cada distrito, cuántos locales hay
+// y cada distrito lleva a las canchas de ese lugar
 document.querySelectorAll(".distritos li").forEach((li) => {
-    const n = LOCALES.filter((l) => l.distrito === li.textContent.trim()).length;
-    li.insertAdjacentHTML("beforeend", `<small>${n} ${n === 1 ? "local" : "locales"}</small>`);
+    const nombre = li.textContent.trim();
+    const n = LOCALES.filter((l) => l.distrito === nombre).length;
+    li.innerHTML = `<a href="canchas.html?distrito=${encodeURIComponent(nombre)}"><span>${nombre}</span><small>${n} ${n === 1 ? "local" : "locales"}</small></a>`;
 });
 
 document.getElementById("proximos-eventos").innerHTML = [...EVENTOS]

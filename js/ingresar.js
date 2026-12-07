@@ -3,9 +3,11 @@
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
+// El admin, los dueños y encargados van a su panel; los clientes a "Mi cuenta"
+const destino = (u) => params.get("volver") || panelDe(u) || "cuenta.html";
 const volverA = params.get("volver") || "cuenta.html";
 
-if (usuarioActual()) location.replace(volverA);
+if (usuarioActual()) location.replace(destino(usuarioActual()));
 
 // Nadie menor de 18 puede elegir una fecha posterior a hoy − 18 años
 const maxNacimiento = new Date();
@@ -52,12 +54,21 @@ $("form-ingresar").addEventListener("submit", async (e) => {
     if (!esCorreo(correo)) return mostrarError("error-ingresar", "Escribe tu correo, por ejemplo tu@correo.com.", "i-correo");
     if (!clave) return mostrarError("error-ingresar", "Escribe tu contraseña.", "i-clave");
 
+    await cuentasDemoListas;
     const u = leerUsuarios().find((x) => x.correo === correo);
     if (!u || u.clave !== (await huellaClave(clave))) {
         return mostrarError("error-ingresar", "El correo o la contraseña no coinciden. Revísalos o crea una cuenta.", "i-clave");
     }
+    // RN-42: un encargado pausado no puede entrar
+    if (u.estado === "pausado") {
+        return mostrarError("error-ingresar", "Tu acceso está pausado. Pídele al dueño del local que lo vuelva a activar.");
+    }
+    // RN-42: si el local está suspendido u oculto, sus encargados tampoco pueden entrar
+    if (u.rol === "encargado" && buscarLocal(u.localId) && !localVisible(buscarLocal(u.localId))) {
+        return mostrarError("error-ingresar", "El local está suspendido u oculto en FichaBall, por eso los encargados no pueden entrar por ahora.");
+    }
     iniciarSesion(correo);
-    location.href = volverA;
+    location.href = destino(u);
 });
 
 // ---------- Crear cuenta ----------
@@ -76,7 +87,7 @@ $("form-registro").addEventListener("submit", async (e) => {
     if (leerUsuarios().some((u) => u.correo === correo)) return err("Ya existe una cuenta con ese correo. Ingresa con él.", "r-correo");
     if (celularTexto && !celular) return err("Escribe un celular de 9 dígitos que empiece con 9, o déjalo vacío.", "r-celular");
     if (!nacimiento) return err("Escribe tu fecha de nacimiento.", "r-nacimiento");
-    if (edadDesde(nacimiento) < EDAD_MINIMA) return err(`Fuchiball es solo para mayores de ${EDAD_MINIMA} años.`, "r-nacimiento");
+    if (edadDesde(nacimiento) < EDAD_MINIMA) return err(`FichaBall es solo para mayores de ${EDAD_MINIMA} años.`, "r-nacimiento");
     if (clave.length < 8) return err("La contraseña debe tener al menos 8 caracteres.", "r-clave");
     if (!$("r-terminos").checked) return err("Marca la casilla para aceptar los términos y la política de privacidad.", "r-terminos");
 
