@@ -680,27 +680,63 @@ function tarjetaLocal(local, { deporte = "", fecha = hoyISO(), libres = null } =
         </a>`;
 }
 
+const ICONO_DEPORTE = { "Fútbol": "⚽", "Vóley": "🏐", "Básquet": "🏀" };
+const CLASE_DEPORTE = { "Fútbol": "futbol", "Vóley": "voley", "Básquet": "basquet" };
+
+// Tarjeta de evento tipo cartel: el afiche del torneo manda (si el local no subió uno, se arma uno automático)
 function tarjetaEvento(ev) {
     const local = buscarLocal(ev.local);
-    const fecha = sumarDias(hoyISO(), ev.diasDesdeHoy);
+    const fecha = desdeISO(sumarDias(hoyISO(), ev.diasDesdeHoy));
+    const mensaje = `Hola, quiero inscribir a mi equipo en "${ev.titulo}". Lo vi en FichaBall.`;
+    const whatsapp = local?.whatsapp ? `https://wa.me/${local.whatsapp}?text=${encodeURIComponent(mensaje)}` : "";
+    const afiche = ev.imagen
+        ? `<img src="${esc(ev.imagen)}" alt="Afiche de ${esc(ev.titulo)}" loading="lazy" decoding="async">`
+        : `<span class="afiche-auto afiche-${CLASE_DEPORTE[ev.deporte] || "futbol"}" aria-hidden="true">
+               <span class="afiche-auto-icono">${ICONO_DEPORTE[ev.deporte] || "🏆"}</span>
+               <strong>${esc(ev.titulo)}</strong>
+           </span>`;
     return `
-        <article class="evento">
-            ${ev.imagen ? `<img class="evento-imagen" src="${ev.imagen}" alt="">` : ""}
-            <div class="evento-fecha">
-                <strong>${desdeISO(fecha).getDate()}</strong>
-                <span>${MESES[desdeISO(fecha).getMonth()]}</span>
-            </div>
-            <div>
+        <article class="evento evento-cartel">
+            <button type="button" class="evento-afiche" ${ev.imagen ? `data-afiche="${esc(ev.imagen)}" data-titulo="${esc(ev.titulo)}" aria-label="Ver el afiche de ${esc(ev.titulo)}"` : `tabindex="-1" aria-hidden="true"`}>
+                ${afiche}
+                <span class="evento-fecha"><strong>${fecha.getDate()}</strong><span>${MESES[fecha.getMonth()]}</span></span>
+                ${ev.imagen ? `<span class="evento-afiche-ver">🔍 Ver afiche</span>` : ""}
+            </button>
+            <div class="evento-cuerpo">
                 <div class="tarjeta-etiquetas">
-                    <span class="etiqueta">${esc(ev.deporte)}</span>
+                    <span class="etiqueta">${ICONO_DEPORTE[ev.deporte] || "🏆"} ${esc(ev.deporte)}</span>
                     <span class="etiqueta">${esc(ev.categoria)}</span>
                 </div>
                 <h3>${esc(ev.titulo)}</h3>
-                <p class="tarjeta-dato">📍 ${esc(local.nombre)}, ${esc(local.distrito)} · Inscripción ${soles(ev.costo)}</p>
-                <p>${esc(ev.descripcion)}</p>
+                <p class="tarjeta-dato">📍 ${esc(local?.nombre || "")}, ${esc(local?.distrito || "")}</p>
+                <p class="evento-descripcion">${esc(ev.descripcion)}</p>
+                <div class="evento-pie">
+                    <span class="evento-precio">Inscripción <strong>${ev.costo ? soles(ev.costo) : "Gratis"}</strong></span>
+                    ${whatsapp ? `<a class="boton boton-chico" href="${whatsapp}" target="_blank" rel="noopener">Inscribirme</a>` : ""}
+                </div>
             </div>
         </article>`;
 }
+
+// Visor del afiche en grande (eventos)
+let visorAfiche = null;
+function abrirAfiche(src, titulo) {
+    let visor = visorAfiche;
+    if (!visor) {
+        visor = visorAfiche = document.createElement("dialog");
+        visor.className = "visor-afiche";
+        visor.addEventListener("click", (e) => {
+            if (e.target === visor || e.target.closest("[data-cerrar-visor]")) visor.close();
+        });
+        document.body.appendChild(visor);
+    }
+    visor.innerHTML = `<img src="${esc(src)}" alt="Afiche de ${esc(titulo)}"><button type="button" class="boton boton-chico" data-cerrar-visor>Cerrar</button>`;
+    visor.showModal();
+}
+document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-afiche]");
+    if (b) abrirAfiche(b.dataset.afiche, b.dataset.titulo || "");
+});
 
 // ---------- Cuentas (maqueta: se guardan en este navegador) ----------
 // En la versión real esto lo hace Supabase Auth, con contraseñas cifradas en el servidor (RNF-03).

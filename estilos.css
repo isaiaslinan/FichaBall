@@ -396,7 +396,7 @@ p { text-wrap: pretty; }
 .reto-apuesta { font-family: var(--titulo); font-size: 1.3rem; font-weight: 700; color: var(--esmeralda); }
 .reto-pie { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
 /* Foto del equipo que publica el reto */
-.reto-foto { position: relative; display: block; width: calc(100% + 36px); margin: -16px -16px 12px -20px; aspect-ratio: 16 / 9; padding: 0; border: 0; background: var(--noche); cursor: zoom-in; overflow: hidden; }
+.reto-foto { position: relative; display: block; width: calc(100% + 36px); margin: -16px -16px 12px -20px; aspect-ratio: 21 / 9; padding: 0; border: 0; background: var(--noche); cursor: zoom-in; overflow: hidden; }
 .reto-foto img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
 .reto-foto:hover img, .reto-foto:focus-visible img { transform: scale(1.04); }
 .reto-foto:focus-visible { outline: 2px solid var(--lima); outline-offset: -2px; }
@@ -1605,3 +1605,40 @@ a.turno-dato:hover { border-color: rgba(182, 242, 58, .5); background: rgba(182,
     }
     .portada h1 { max-width: 7.5ch; }
 }
+
+/* =====================================================================
+   EVENTOS tipo cartel: el afiche del torneo a la izquierda, datos a la derecha
+   ===================================================================== */
+.evento.evento-cartel { display: grid; grid-template-columns: 170px minmax(0, 1fr); flex-wrap: nowrap; }
+.evento-afiche { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0; border: 0; background: var(--noche); cursor: zoom-in; overflow: hidden; align-self: stretch; height: 100%; }
+.evento-afiche[aria-hidden="true"] { cursor: default; }
+.evento-afiche img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.evento-cartel:hover .evento-afiche img { transform: scale(1.05); }
+.evento-afiche:focus-visible { outline: 2px solid var(--lima); outline-offset: -2px; }
+.evento.evento-cartel .evento-fecha {
+    position: absolute; top: 8px; left: 8px; width: auto; min-width: 50px; height: auto; padding: 5px 8px;
+    border: 1px solid var(--lima); border-radius: 3px; background: rgba(8, 9, 7, .85); color: var(--lima); gap: 0;
+}
+.evento.evento-cartel .evento-fecha strong { font: 800 1.9rem/1 var(--titulo); }
+.evento.evento-cartel .evento-fecha span { font-size: .72rem; }
+.evento.evento-cartel:hover .evento-fecha { background: var(--lima); color: #10130a; }
+.evento-afiche-ver { position: absolute; right: 8px; bottom: 8px; padding: 3px 8px; border-radius: 3px; background: rgba(0, 0, 0, .7); color: var(--tiza); font-size: .75rem; font-weight: 700; }
+.evento.evento-cartel > .evento-cuerpo { display: flex; flex-direction: column; padding: 14px 16px; min-width: 0; }
+.evento-cartel h3 { font-size: 1.45rem; line-height: 1.05; }
+.evento-cartel .evento-descripcion { color: var(--tiza-suave); font-size: .9rem; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.evento-pie { margin-top: auto; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.evento-precio { font-size: .85rem; color: var(--tiza-suave); }
+.evento-precio strong { display: block; font: 700 1.35rem/1 var(--titulo); color: var(--lima); }
+/* Afiche automático cuando el local no sube uno */
+.afiche-auto { position: relative; display: flex; flex-direction: column; justify-content: flex-end; width: 100%; height: 100%; padding: 12px; text-align: left; overflow: hidden; }
+.afiche-auto::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255, 255, 255, .06) 0 18px, transparent 18px 46px); }
+.afiche-auto strong { position: relative; font: 800 1.45rem/1 var(--titulo); text-transform: uppercase; color: #fff; text-shadow: 0 3px 10px rgba(0, 0, 0, .6); }
+.afiche-auto-icono { position: absolute; top: 48px; right: 10px; font-size: 3.2rem; filter: drop-shadow(0 0 14px rgba(255, 255, 255, .45)); }
+.afiche-futbol { background: radial-gradient(circle at 75% 30%, rgba(182, 242, 58, .55), transparent 50%), linear-gradient(160deg, #0f4a24, #031409); }
+.afiche-voley { background: radial-gradient(circle at 75% 30%, rgba(255, 210, 63, .55), transparent 50%), linear-gradient(160deg, #123580, #050d24); }
+.afiche-basquet { background: radial-gradient(circle at 75% 30%, rgba(255, 140, 40, .6), transparent 50%), linear-gradient(160deg, #6b2a08, #1c0a02); }
+@media (max-width: 560px) { .evento.evento-cartel { grid-template-columns: 120px minmax(0, 1fr); } .evento-cartel h3 { font-size: 1.25rem; } }
+/* Visor del afiche en grande */
+.visor-afiche { margin: auto; padding: 0; border: 0; background: transparent; max-width: min(92vw, 560px); text-align: center; }
+.visor-afiche::backdrop { background: rgba(0, 0, 0, .82); }
+.visor-afiche img { display: block; width: 100%; max-height: 82vh; object-fit: contain; border-radius: 3px; margin-bottom: 12px; }

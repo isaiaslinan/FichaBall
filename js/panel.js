@@ -1197,9 +1197,10 @@ function abrirEvento(evento) {
             <label class="campo">Bases y premios
                 <textarea id="v-descripcion" maxlength="600" style="min-height:100px">${esc(ev.descripcion)}</textarea>
             </label>
-            <label class="campo">Imagen o afiche (opcional)
+            <label class="campo">Afiche o cartel del torneo (recomendado)
                 <input type="file" id="v-imagen" accept="image/jpeg,image/png,image/webp">
             </label>
+            <p class="texto-suave" style="font-size:.85rem;margin-top:-6px">Es lo primero que ven los equipos. Mejor en vertical (por ejemplo 1080 × 1350). Si no subes uno, armamos uno automático con el nombre del torneo.</p>
             <img id="v-vista" class="vista-previa ${imagen ? "" : "oculto"}" src="${imagen || ""}" alt="Afiche del evento">
             <div id="error-evento" aria-live="polite"></div>
             <div class="acciones" style="margin-bottom:0">
@@ -1219,7 +1220,7 @@ function abrirEvento(evento) {
     $("v-imagen").addEventListener("change", async () => {
         const f = $("v-imagen").files[0];
         if (!f) return;
-        imagen = await reducirImagen(f, 800, 0.75);
+        imagen = await reducirImagen(f, 1000, 0.8);
         $("v-vista").src = imagen || "";
         $("v-vista").classList.toggle("oculto", !imagen);
     });

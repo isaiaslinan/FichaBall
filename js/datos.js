@@ -525,10 +525,10 @@ const RETOS = [
     { id: "r8", foto: "public/retos/r8.svg", equipo: "Paramonga Dunkers", deporte: "Básquet", formato: "3 vs 3", categoria: "Varones", distrito: "Paramonga", diasDesdeHoy: 3, hora: 20, apuesta: 30, pagaCancha: "El creador", nivel: "Competitivo", comentario: "3 vs 3 a 21 puntos en El Ingenio." },
 ];
 
-// Eventos y campeonatos de ejemplo (RF-09, RF-24)
+// Eventos y campeonatos de ejemplo (RF-09, RF-24). imagen: afiche del torneo (los de prueba están en public/eventos/)
 const EVENTOS = [
-    { id: "e1", local: "la-bombonera", titulo: "Copa Bombonera Fútbol 6", deporte: "Fútbol", categoria: "Varones", diasDesdeHoy: 10, costo: 120, descripcion: "Campeonato relámpago de un día. Premio: S/ 500 y trofeo." },
-    { id: "e2", local: "el-golazo-supe", titulo: "Torneo de Vóley Mixto", deporte: "Vóley", categoria: "Mixto", diasDesdeHoy: 7, costo: 60, descripcion: "Equipos de 6 con mínimo 2 mujeres. Inscripciones abiertas." },
-    { id: "e3", local: "pativilca-sport", titulo: "Vóley Gay Pativilca", deporte: "Vóley", categoria: "Gay", diasDesdeHoy: 14, costo: 50, descripcion: "Primer campeonato de vóley gay de la provincia. ¡Todos bienvenidos!" },
-    { id: "e4", local: "paramonga-fc", titulo: "Copa Femenina Paramonga", deporte: "Fútbol", categoria: "Mujeres", diasDesdeHoy: 12, costo: 80, descripcion: "Fútbol 7 femenino. Medallas para las 3 primeras." },
+    { id: "e1", imagen: "public/eventos/e1.jpg", local: "la-bombonera", titulo: "Copa Bombonera Fútbol 6", deporte: "Fútbol", categoria: "Varones", diasDesdeHoy: 10, costo: 120, descripcion: "Campeonato relámpago de un día. Premio: S/ 500 y trofeo." },
+    { id: "e2", imagen: "public/eventos/e2.jpg", local: "el-golazo-supe", titulo: "Torneo de Vóley Mixto", deporte: "Vóley", categoria: "Mixto", diasDesdeHoy: 7, costo: 60, descripcion: "Equipos de 6 con mínimo 2 mujeres. Inscripciones abiertas." },
+    { id: "e3", imagen: "public/eventos/e3.jpg", local: "pativilca-sport", titulo: "Vóley Gay Pativilca", deporte: "Vóley", categoria: "Gay", diasDesdeHoy: 14, costo: 50, descripcion: "Primer campeonato de vóley gay de la provincia. ¡Todos bienvenidos!" },
+    { id: "e4", imagen: "public/eventos/e4.jpg", local: "paramonga-fc", titulo: "Copa Femenina Paramonga", deporte: "Fútbol", categoria: "Mujeres", diasDesdeHoy: 12, costo: 80, descripcion: "Fútbol 7 femenino. Medallas para las 3 primeras." },
 ];
