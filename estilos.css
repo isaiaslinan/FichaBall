@@ -396,8 +396,8 @@ p { text-wrap: pretty; }
 .reto-apuesta { font-family: var(--titulo); font-size: 1.3rem; font-weight: 700; color: var(--esmeralda); }
 .reto-pie { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
 /* Foto del equipo que publica el reto */
-.reto-foto { position: relative; display: block; width: calc(100% + 36px); margin: -16px -16px 12px -20px; aspect-ratio: 21 / 9; padding: 0; border: 0; background: var(--noche); cursor: zoom-in; overflow: hidden; }
-.reto-foto img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+.reto-foto { position: relative; display: block; width: calc(100% + 36px); margin: -16px -16px 12px -20px; aspect-ratio: 3 / 1; padding: 0; border: 0; background: var(--noche); cursor: zoom-in; overflow: hidden; }
+.reto-foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; transition: transform .3s ease; }
 .reto-foto:hover img, .reto-foto:focus-visible img { transform: scale(1.04); }
 .reto-foto:focus-visible { outline: 2px solid var(--lima); outline-offset: -2px; }
 .reto-foto-ver { position: absolute; right: 10px; bottom: 10px; padding: 4px 10px; border-radius: 3px; background: rgba(0, 0, 0, .65); color: var(--tiza); font-size: .8rem; font-weight: 700; }
