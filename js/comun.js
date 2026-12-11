@@ -452,7 +452,7 @@ function retosDeEjemplo() {
         id: r.id, equipoId: `ej-${r.id}`, equipoNombre: r.equipo, creador: `ejemplo-${r.id}@fichaball.pe`,
         deporte: r.deporte, formato: r.formato, categoria: r.categoria, minMujeres: r.minMujeres || 0,
         fecha: sumarDias(hoyISO(), r.diasDesdeHoy), hora: r.hora, distrito: r.distrito, canchaPreferida: "",
-        apuesta: r.apuesta, pagaCancha: r.pagaCancha, nivel: r.nivel, comentario: r.comentario, estado: "abierto", ejemplo: true,
+        apuesta: r.apuesta, pagaCancha: r.pagaCancha, nivel: r.nivel, comentario: r.comentario, foto: r.foto || "", estado: "abierto", ejemplo: true,
     }));
 }
 

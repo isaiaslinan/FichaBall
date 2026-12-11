@@ -512,16 +512,17 @@ const LOCALES = [
 ];
 
 // Retos de ejemplo (RF-40, RF-41). diasDesdeHoy: 0 = hoy, 1 = mañana...
+// foto: foto del equipo. Las de prueba son ilustraciones (public/retos/), no personas reales.
 const RETOS = [
-    { id: "r1", equipo: "Los Tiburones", deporte: "Fútbol", formato: "6 vs 6", categoria: "Varones", distrito: "Paramonga", diasDesdeHoy: 2, hora: 20, apuesta: 50, pagaCancha: "Mitad y mitad", nivel: "Competitivo", comentario: "Buscamos equipo serio, puntualidad." },
-    { id: "r2", equipo: "Las Panteras", deporte: "Fútbol", formato: "5 vs 5", categoria: "Mujeres", distrito: "Barranca", diasDesdeHoy: 1, hora: 19, apuesta: 0, pagaCancha: "El que pierde", nivel: "Recreativo", comentario: "Pichanga tranquila, cualquier nivel." },
-    { id: "r3", equipo: "Voley Supe", deporte: "Vóley", formato: "6 vs 6", categoria: "Mixto", minMujeres: 2, distrito: "Supe", diasDesdeHoy: 3, hora: 21, apuesta: 30, pagaCancha: "Mitad y mitad", nivel: "Competitivo", comentario: "Mínimo 2 mujeres en cancha." },
-    { id: "r4", equipo: "Arcoíris FC", deporte: "Fútbol", formato: "6 vs 6", categoria: "Gay", distrito: "Barranca", diasDesdeHoy: 4, hora: 20, apuesta: 20, pagaCancha: "El creador", nivel: "Recreativo", comentario: "¡Ven a jugar con buena onda!" },
-    { id: "r5", equipo: "Los Halcones", deporte: "Básquet", formato: "5 vs 5", categoria: "Varones", distrito: "Pativilca", diasDesdeHoy: 5, hora: 18, apuesta: 40, pagaCancha: "El que pierde", nivel: "Competitivo", comentario: "" },
+    { id: "r1", foto: "public/retos/r1.svg", equipo: "Los Tiburones", deporte: "Fútbol", formato: "6 vs 6", categoria: "Varones", distrito: "Paramonga", diasDesdeHoy: 2, hora: 20, apuesta: 50, pagaCancha: "Mitad y mitad", nivel: "Competitivo", comentario: "Buscamos equipo serio, puntualidad." },
+    { id: "r2", foto: "public/retos/r2.svg", equipo: "Las Panteras", deporte: "Fútbol", formato: "5 vs 5", categoria: "Mujeres", distrito: "Barranca", diasDesdeHoy: 1, hora: 19, apuesta: 0, pagaCancha: "El que pierde", nivel: "Recreativo", comentario: "Pichanga tranquila, cualquier nivel." },
+    { id: "r3", foto: "public/retos/r3.svg", equipo: "Voley Supe", deporte: "Vóley", formato: "6 vs 6", categoria: "Mixto", minMujeres: 2, distrito: "Supe", diasDesdeHoy: 3, hora: 21, apuesta: 30, pagaCancha: "Mitad y mitad", nivel: "Competitivo", comentario: "Mínimo 2 mujeres en cancha." },
+    { id: "r4", foto: "public/retos/r4.svg", equipo: "Arcoíris FC", deporte: "Fútbol", formato: "6 vs 6", categoria: "Gay", distrito: "Barranca", diasDesdeHoy: 4, hora: 20, apuesta: 20, pagaCancha: "El creador", nivel: "Recreativo", comentario: "¡Ven a jugar con buena onda!" },
+    { id: "r5", foto: "public/retos/r5.svg", equipo: "Los Halcones", deporte: "Básquet", formato: "5 vs 5", categoria: "Varones", distrito: "Pativilca", diasDesdeHoy: 5, hora: 18, apuesta: 40, pagaCancha: "El que pierde", nivel: "Competitivo", comentario: "" },
     // Retos extra de PRUEBA: uno por deporte
-    { id: "r6", equipo: "Puerto United", deporte: "Fútbol", formato: "7 vs 7", categoria: "Varones", distrito: "Puerto Supe", diasDesdeHoy: 1, hora: 21, apuesta: 40, pagaCancha: "Mitad y mitad", nivel: "Competitivo", comentario: "Jugamos en Malecón Sport. Traer camiseta oscura." },
-    { id: "r7", equipo: "Las Imparables", deporte: "Vóley", formato: "6 vs 6", categoria: "Mujeres", distrito: "Barranca", diasDesdeHoy: 2, hora: 19, apuesta: 0, pagaCancha: "El que pierde", nivel: "Recreativo", comentario: "Partido amistoso en el Coliseo Norte, todos los niveles." },
-    { id: "r8", equipo: "Paramonga Dunkers", deporte: "Básquet", formato: "3 vs 3", categoria: "Varones", distrito: "Paramonga", diasDesdeHoy: 3, hora: 20, apuesta: 30, pagaCancha: "El creador", nivel: "Competitivo", comentario: "3 vs 3 a 21 puntos en El Ingenio." },
+    { id: "r6", foto: "public/retos/r6.svg", equipo: "Puerto United", deporte: "Fútbol", formato: "7 vs 7", categoria: "Varones", distrito: "Puerto Supe", diasDesdeHoy: 1, hora: 21, apuesta: 40, pagaCancha: "Mitad y mitad", nivel: "Competitivo", comentario: "Jugamos en Malecón Sport. Traer camiseta oscura." },
+    { id: "r7", foto: "public/retos/r7.svg", equipo: "Las Imparables", deporte: "Vóley", formato: "6 vs 6", categoria: "Mujeres", distrito: "Barranca", diasDesdeHoy: 2, hora: 19, apuesta: 0, pagaCancha: "El que pierde", nivel: "Recreativo", comentario: "Partido amistoso en el Coliseo Norte, todos los niveles." },
+    { id: "r8", foto: "public/retos/r8.svg", equipo: "Paramonga Dunkers", deporte: "Básquet", formato: "3 vs 3", categoria: "Varones", distrito: "Paramonga", diasDesdeHoy: 3, hora: 20, apuesta: 30, pagaCancha: "El creador", nivel: "Competitivo", comentario: "3 vs 3 a 21 puntos en El Ingenio." },
 ];
 
 // Eventos y campeonatos de ejemplo (RF-09, RF-24)

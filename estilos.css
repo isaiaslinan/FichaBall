@@ -395,6 +395,14 @@ p { text-wrap: pretty; }
 .reto-datos strong { color: var(--tiza); font-weight: 600; }
 .reto-apuesta { font-family: var(--titulo); font-size: 1.3rem; font-weight: 700; color: var(--esmeralda); }
 .reto-pie { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+/* Foto del equipo que publica el reto */
+.reto-foto { position: relative; display: block; width: calc(100% + 36px); margin: -16px -16px 12px -20px; aspect-ratio: 16 / 9; padding: 0; border: 0; background: var(--noche); cursor: zoom-in; overflow: hidden; }
+.reto-foto img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+.reto-foto:hover img, .reto-foto:focus-visible img { transform: scale(1.04); }
+.reto-foto:focus-visible { outline: 2px solid var(--lima); outline-offset: -2px; }
+.reto-foto-ver { position: absolute; right: 10px; bottom: 10px; padding: 4px 10px; border-radius: 3px; background: rgba(0, 0, 0, .65); color: var(--tiza); font-size: .8rem; font-weight: 700; }
+.vista-equipo { max-width: 100%; max-height: 220px; object-fit: cover; }
+.foto-equipo-grande { display: block; width: 100%; max-height: 70vh; object-fit: contain; background: var(--noche); border-radius: 3px; }
 
 /* ===== AYUDA ===== */
 .preguntas details { border-bottom: 1px solid var(--borde); padding: 16px 2px; }

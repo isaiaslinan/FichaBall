@@ -19,11 +19,30 @@ function llenarSegunDeporte() {
 }
 
 const ICONOS = { "Fútbol": "⚽", "Vóley": "🏐", "Básquet": "🏀" };
+const MAX_MB_FOTO_RETO = 8; // foto del equipo que publica el reto
+
+// Ver en grande la foto del equipo que reta
+function verFotoEquipo(id) {
+    const r = todosLosRetos().find((x) => x.id === id);
+    if (!r?.foto) return;
+    abrirModal(`
+        <h2 id="modal-titulo">${esc(r.equipoNombre)}</h2>
+        <p class="texto-suave" style="margin-bottom:10px">${ICONOS[r.deporte] || "🏅"} ${esc(r.deporte)} ${esc(r.formato)} · ${esc(r.categoria)} · ${esc(r.distrito)}</p>
+        <img class="foto-equipo-grande" src="${esc(r.foto)}" alt="Foto del equipo ${esc(r.equipoNombre)}">
+        <div class="acciones" style="margin:14px 0 0">
+            ${yo && r.creador === yo.correo ? "" : `<button type="button" class="boton" data-aceptar="${esc(r.id)}">Aceptar reto</button>`}
+            <button type="button" class="boton boton-borde" data-cerrar>Cerrar</button>
+        </div>`);
+}
 
 function tarjetaReto(r) {
     const mio = yo && r.creador === yo.correo;
     return `
         <article class="reto">
+            ${r.foto ? `<button type="button" class="reto-foto" data-foto="${esc(r.id)}" aria-label="Ver en grande la foto de ${esc(r.equipoNombre)}">
+                <img src="${esc(r.foto)}" alt="Foto del equipo ${esc(r.equipoNombre)}" loading="lazy" decoding="async">
+                <span class="reto-foto-ver">🔍 Ver equipo</span>
+            </button>` : ""}
             <div class="tarjeta-etiquetas">
                 <span class="etiqueta">${ICONOS[r.deporte] || "🏅"} ${esc(r.deporte)} ${esc(r.formato)}</span>
                 <span class="etiqueta">${esc(r.categoria)}</span>
@@ -188,6 +207,11 @@ function abrirPublicar() {
             </div>
             <label class="campo">Nivel<select id="p-nivel"><option>Recreativo</option><option>Competitivo</option></select></label>
             <label class="campo">Comentario (opcional)<input type="text" id="p-comentario" maxlength="140" placeholder="Ej. Buscamos equipo puntual…"></label>
+            <label class="campo">Foto de tu equipo (obligatoria, máx. ${MAX_MB_FOTO_RETO} MB)
+                <input type="file" id="p-foto" accept="image/jpeg,image/png,image/webp">
+            </label>
+            <p class="texto-suave" style="font-size:.85rem;margin-top:-6px">Así el rival sabe a quiénes se va a enfrentar. Usa una foto de tu equipo, de preferencia con camiseta.</p>
+            <img id="p-foto-vista" class="vista-previa vista-equipo oculto" alt="Vista previa de la foto del equipo">
             <label class="check"><input type="checkbox" id="p-terminos"> <span>Acepto los <a href="terminos.html" target="_blank" style="color:var(--verde)">términos</a>. Sé que la punta la acuerdan los equipos y FichaBall no la cobra, guarda ni garantiza.</span></label>
             <div id="error-reto" aria-live="polite"></div>
             <div class="acciones" style="margin-bottom:0">
@@ -212,12 +236,21 @@ function abrirPublicar() {
             .flatMap((l) => l.canchas.filter((c) => c.deportes[eq.deporte]?.includes($("p-formato").value)).map((c) => `<option value="${c.id}">${esc(l.nombre)} – ${esc(c.nombre)}</option>`));
         $("p-cancha").innerHTML = `<option value="">A definir</option>` + opciones.join("");
     };
+    $("p-foto").addEventListener("change", () => {
+        const f = $("p-foto").files[0];
+        const vista = $("p-foto-vista");
+        if (vista.src.startsWith("blob:")) URL.revokeObjectURL(vista.src);
+        if (f && f.type.startsWith("image/")) {
+            vista.src = URL.createObjectURL(f);
+            vista.classList.remove("oculto");
+        } else vista.classList.add("oculto");
+    });
     $("p-equipo").addEventListener("change", llenar);
     $("p-formato").addEventListener("change", llenarCanchas);
     $("p-distrito").addEventListener("change", llenarCanchas);
     llenar();
 
-    $("form-reto").addEventListener("submit", (e) => {
+    $("form-reto").addEventListener("submit", async (e) => {
         e.preventDefault();
         const eq = equipo();
         const fecha = $("p-fecha").value;
@@ -236,7 +269,15 @@ function abrirPublicar() {
         if (problema) return errorEn(problema, "p-formato");
         if (minMujeres > jugadoresDe(formato)) return errorEn("El mínimo de mujeres no puede ser mayor que los jugadores por lado.", "p-mujeres");
         if (!(apuesta >= 0 && apuesta <= 1000)) return errorEn("La punta va de S/ 0 a S/ 1000.", "p-apuesta");
+        const fotoArchivo = $("p-foto").files[0];
+        if (!fotoArchivo) return errorEn("Sube una foto de tu equipo para que el rival sepa a quiénes se enfrenta.", "p-foto");
+        if (!["image/jpeg", "image/png", "image/webp"].includes(fotoArchivo.type)) return errorEn("La foto debe ser JPG, PNG o WEBP.", "p-foto");
+        if (fotoArchivo.size > MAX_MB_FOTO_RETO * 1024 * 1024) return errorEn(`La foto pesa más de ${MAX_MB_FOTO_RETO} MB. Elige una más liviana.`, "p-foto");
         if (!$("p-terminos").checked) return errorEn("Marca la casilla para aceptar los términos.", "p-terminos");
+
+        // En la maqueta se guarda achicada en el navegador; con backend irá a Supabase Storage
+        const foto = await reducirImagen(fotoArchivo, 800, 0.75);
+        if (!foto) return errorEn("No pudimos leer esa foto. Prueba con otra.", "p-foto");
 
         const reto = {
             id: `reto-${Date.now().toString(36)}`,
@@ -244,7 +285,7 @@ function abrirPublicar() {
             deporte: eq.deporte, formato, categoria: eq.categoria, minMujeres,
             fecha, hora, distrito: $("p-distrito").value, canchaPreferida: $("p-cancha").value,
             apuesta, pagaCancha: $("p-paga").value, nivel: $("p-nivel").value, comentario: $("p-comentario").value.trim(),
-            estado: "abierto", creado: Date.now(),
+            foto, estado: "abierto", creado: Date.now(),
             terminos: { version: VERSION_TERMINOS, aceptado: new Date().toISOString() },
             historial: [{ de: null, a: "abierto", motivo: "Publicado", cuando: Date.now() }],
         };
@@ -339,6 +380,13 @@ function abrirAceptar(id) {
 
 $("btn-publicar").addEventListener("click", abrirPublicar);
 $("resultados").addEventListener("click", (e) => {
+    const foto = e.target.closest("[data-foto]");
+    if (foto) return verFotoEquipo(foto.dataset.foto);
+    const b = e.target.closest("[data-aceptar]");
+    if (b) abrirAceptar(b.dataset.aceptar);
+});
+// "Aceptar reto" desde la foto en grande
+$("modal-caja").addEventListener("click", (e) => {
     const b = e.target.closest("[data-aceptar]");
     if (b) abrirAceptar(b.dataset.aceptar);
 });
