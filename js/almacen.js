@@ -31,6 +31,7 @@ const Almacen = (() => {
         fichaball_cookies:          { tipo: "dispositivo", tabla: null,                nota: "si aceptó las cookies de analítica" },
         fichaball_contacto:         { tipo: "dispositivo", tabla: null,                nota: "cuántos mensajes envió hoy desde este equipo (el servidor debe repetir el límite)" },
         fichaball_musica:           { tipo: "dispositivo", tabla: null,                nota: "si apagó la música de fondo" },
+        fichaball_tema:             { tipo: "dispositivo", tabla: null,                nota: "modo claro u oscuro elegido en este equipo" },
         fichaball_musica_t:         { tipo: "dispositivo", tabla: null,                nota: "segundo por el que iba la música (solo esta pestaña)" },
     };
 
@@ -107,3 +108,6 @@ const Almacen = (() => {
     }
 })();
 
+// Modo claro u oscuro elegido en este equipo: se aplica apenas carga este archivo
+// (va en el <head> de cada página) para que la página no parpadee al abrir.
+if (Almacen.dispositivo.leerTexto("fichaball_tema") === "claro") document.documentElement.dataset.tema = "claro";

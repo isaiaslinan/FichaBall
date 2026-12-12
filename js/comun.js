@@ -738,6 +738,36 @@ document.addEventListener("click", (e) => {
     if (b) abrirAfiche(b.dataset.afiche, b.dataset.titulo || "");
 });
 
+// ---------- Modo claro / oscuro (se recuerda en este equipo) ----------
+// El <head> de cada página ya aplica el tema guardado antes de pintar (así no parpadea).
+function aplicarTema(tema) {
+    const claro = tema === "claro";
+    if (claro) document.documentElement.dataset.tema = "claro";
+    else delete document.documentElement.dataset.tema;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", claro ? "#eef1e7" : "#0a0a0a");
+    document.querySelectorAll(".tema-boton").forEach((b) => {
+        b.textContent = claro ? "🌙" : "☀️";
+        const texto = claro ? "Cambiar a modo oscuro" : "Cambiar a modo claro";
+        b.setAttribute("aria-label", texto);
+        b.title = texto;
+    });
+}
+(function ponerBotonTema() {
+    const acciones = document.querySelector(".cabecera-acciones");
+    if (acciones && !acciones.querySelector(".tema-boton")) {
+        const boton = document.createElement("button");
+        boton.type = "button";
+        boton.className = "tema-boton";
+        boton.addEventListener("click", () => {
+            const nuevo = document.documentElement.dataset.tema === "claro" ? "oscuro" : "claro";
+            Almacen.dispositivo.guardarTexto("fichaball_tema", nuevo);
+            aplicarTema(nuevo);
+        });
+        acciones.prepend(boton);
+    }
+    aplicarTema(Almacen.dispositivo.leerTexto("fichaball_tema") === "claro" ? "claro" : "oscuro");
+})();
+
 // ---------- Búsqueda rápida (texto + botones de deporte) en Canchas, Retos y Eventos ----------
 const normalizarTexto = (t) => String(t ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
