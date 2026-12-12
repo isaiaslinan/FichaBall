@@ -744,7 +744,7 @@ function aplicarTema(tema) {
     const claro = tema === "claro";
     if (claro) document.documentElement.dataset.tema = "claro";
     else delete document.documentElement.dataset.tema;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", claro ? "#eef1e7" : "#0a0a0a");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", claro ? "#ffffff" : "#0a0a0a");
     document.querySelectorAll(".tema-boton").forEach((b) => {
         b.textContent = claro ? "🌙" : "☀️";
         const texto = claro ? "Cambiar a modo oscuro" : "Cambiar a modo claro";
@@ -770,7 +770,11 @@ function aplicarTema(tema) {
         });
         grupo.append(boton);
     }
-    aplicarTema(Almacen.dispositivo.leerTexto("fichaball_tema") === "claro" ? "claro" : "oscuro");
+    aplicarTema(temaInicial());
+    // si cambia el modo del celular y la persona no eligió uno, la página lo sigue
+    window.matchMedia?.("(prefers-color-scheme: light)").addEventListener?.("change", () => {
+        if (!Almacen.dispositivo.leerTexto("fichaball_tema")) aplicarTema(temaInicial());
+    });
 })();
 
 // ---------- Búsqueda rápida (texto + botones de deporte) en Canchas, Retos y Eventos ----------

@@ -110,4 +110,10 @@ const Almacen = (() => {
 
 // Modo claro u oscuro elegido en este equipo: se aplica apenas carga este archivo
 // (va en el <head> de cada página) para que la página no parpadee al abrir.
-if (Almacen.dispositivo.leerTexto("fichaball_tema") === "claro") document.documentElement.dataset.tema = "claro";
+// Tema: el que eligió la persona; si nunca eligió, el mismo modo que su celular o computadora
+function temaInicial() {
+    const elegido = Almacen.dispositivo.leerTexto("fichaball_tema");
+    if (elegido === "claro" || elegido === "oscuro") return elegido;
+    return window.matchMedia?.("(prefers-color-scheme: light)").matches ? "claro" : "oscuro";
+}
+if (temaInicial() === "claro") document.documentElement.dataset.tema = "claro";

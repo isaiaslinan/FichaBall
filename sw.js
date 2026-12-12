@@ -5,7 +5,7 @@
 // Solo si no hay señal se usa la última copia guardada; si tampoco hay, la página "sin conexión".
 // Si cambias la lista BASICOS, sube el número de VERSION.
 
-const VERSION = "fichaball-v10";
+const VERSION = "fichaball-v11";
 const BASICOS = [
     "./", "index.html", "canchas.html", "retos.html", "eventos.html", "ayuda.html", "contacto.html",
     "estilos.css", "js/datos.js", "js/config.js", "js/almacen.js", "js/comun.js", "js/inicio.js", "js/canchas.js", "js/retos.js",
@@ -41,7 +41,8 @@ self.addEventListener("fetch", (event) => {
     if (url.pathname.endsWith(".mp3")) return;
 
     event.respondWith(
-        fetch(pedido)
+        // las páginas se piden saltándose la copia del navegador, para que siempre llegue la versión nueva
+        (pedido.mode === "navigate" ? fetch(pedido.url, { cache: "no-cache", credentials: "same-origin" }) : fetch(pedido))
             .then((res) => {
                 if (res.ok) {
                     const copia = res.clone();
