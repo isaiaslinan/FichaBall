@@ -1302,14 +1302,15 @@ function abrirAcceso(modo) {
             audio.muted = true;
             audio.play().catch(() => { /* ni en silencio: se activa con el primer gesto */ });
             // solo estos gestos cuentan para el navegador como "la persona tocó la página"
-            const eventos = ["pointerup", "touchend", "click", "keydown"];
+            // deslizar (scroll, rueda, dedo) también lo intenta: hay navegadores que lo permiten y otros no
+            const eventos = ["pointerup", "touchend", "click", "keydown", "scroll", "wheel", "touchmove"];
             const alPrimerToque = (e) => {
                 // el botón de música se maneja solo (si no, el mismo toque la prendería y la apagaría)
                 if (boton.contains(e.target)) { eventos.forEach((n) => removeEventListener(n, alPrimerToque, true)); return; }
                 if (leer("fichaball_musica") === "no") return;
                 sonar().then((ok) => { if (ok) eventos.forEach((e) => removeEventListener(e, alPrimerToque, true)); });
             };
-            eventos.forEach((e) => addEventListener(e, alPrimerToque, true));
+            eventos.forEach((e) => addEventListener(e, alPrimerToque, { capture: true, passive: true }));
         });
     };
     if (document.body) iniciar(); else document.addEventListener("DOMContentLoaded", iniciar);
