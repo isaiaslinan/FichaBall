@@ -86,7 +86,8 @@ function mostrar() {
         (!f.deporte || r.deporte === f.deporte) &&
         (!f.categoria || r.categoria === f.categoria) &&
         (!f.formato || r.formato === f.formato) &&
-        (f.apuesta === null || r.apuesta <= f.apuesta)
+        (f.apuesta === null || r.apuesta <= f.apuesta) &&
+        coincideBusqueda($("q-buscar").value, r.equipoNombre, r.distrito, r.deporte, r.formato, r.categoria, r.nivel, r.comentario)
     ).sort((a, b) => inicioReto(a) - inicioReto(b));
 
     $("contador-resultados").textContent = `${lista.length} ${lista.length === 1 ? "reto abierto" : "retos abiertos"}`;
@@ -398,3 +399,4 @@ $("filtros").addEventListener("change", (e) => {
 
 llenarSegunDeporte();
 mostrar();
+activarBusquedaRapida(mostrar);

@@ -1642,3 +1642,26 @@ a.turno-dato:hover { border-color: rgba(182, 242, 58, .5); background: rgba(182,
 .visor-afiche { margin: auto; padding: 0; border: 0; background: transparent; max-width: min(92vw, 560px); text-align: center; }
 .visor-afiche::backdrop { background: rgba(0, 0, 0, .82); }
 .visor-afiche img { display: block; width: 100%; max-height: 82vh; object-fit: contain; border-radius: 3px; margin-bottom: 12px; }
+
+/* =====================================================================
+   BÚSQUEDA RÁPIDA: barra de texto + botones de deporte (Canchas, Retos, Eventos)
+   ===================================================================== */
+.busqueda-rapida { display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 6px auto 18px; max-width: 720px; }
+.busqueda-campo { position: relative; display: block; width: 100%; }
+.busqueda-icono { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); font-size: 1rem; opacity: .75; pointer-events: none; }
+.busqueda-campo input {
+    width: 100%; padding: 15px 20px 15px 50px; border-radius: 999px;
+    background: var(--noche); color: var(--tiza); border: 1.5px solid rgba(182, 242, 58, .35);
+    font: 500 1rem var(--cuerpo); outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.busqueda-campo input::placeholder { color: var(--tiza-suave); }
+.busqueda-campo input:focus { border-color: var(--lima); box-shadow: 0 0 0 4px rgba(182, 242, 58, .18), 0 0 24px rgba(182, 242, 58, .25); }
+.chips-deporte { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 6px; border-radius: 999px; background: rgba(255, 255, 255, .05); border: 1px solid var(--borde); }
+.chip-deporte {
+    padding: 8px 18px; border: 0; border-radius: 999px; background: transparent; color: var(--tiza-suave);
+    font: 700 .9rem var(--cuerpo); cursor: pointer; transition: background .2s, color .2s, box-shadow .2s;
+}
+.chip-deporte:hover { color: var(--tiza); background: rgba(255, 255, 255, .06); }
+.chip-deporte.activo { background: var(--lima); color: #10130a; box-shadow: 0 0 18px rgba(182, 242, 58, .45); }
+.chip-deporte:focus-visible { outline: 2px solid var(--lima); outline-offset: 2px; }
+@media (max-width: 480px) { .chips-deporte { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; gap: 2px; padding: 4px; scrollbar-width: none; } .chip-deporte { flex-shrink: 0; padding: 7px 11px; font-size: .82rem; } .busqueda-campo input { padding: 13px 16px 13px 46px; } }

@@ -105,6 +105,7 @@ function leerFiltros() {
         luz: $("f-luz").checked,
         promo: $("f-promo").checked,
         servicios: [...document.querySelectorAll("#f-servicios input:checked")].map((i) => i.value),
+        texto: $("q-buscar").value.trim(),
     };
 }
 
@@ -115,6 +116,8 @@ function mostrar() {
     LOCALES.forEach((local) => {
         if (f.distrito && local.distrito !== f.distrito) return;
         if (!f.servicios.every((s) => local.servicios.includes(s))) return;
+        if (!coincideBusqueda(f.texto, local.nombre, local.distrito, local.direccion, local.descripcion, local.servicios,
+            local.canchas.map((c) => [c.nombre, c.superficie, Object.keys(c.deportes)]))) return;
 
         const canchas = local.canchas.filter((c) => canchaCumple(c, f));
         if (!canchas.length) return;
@@ -156,6 +159,7 @@ function mostrar() {
     if (f.luz) url.set("luz", "1");
     if (f.promo) url.set("promo", "1");
     if (f.servicios.length) url.set("servicios", f.servicios.join(","));
+    if (f.texto) url.set("q", f.texto);
     if (ventana) url.set("atajo", atajo);
     if ($("f-orden").value !== "recomendado") url.set("orden", $("f-orden").value);
     history.replaceState(null, "", url.toString() ? `?${url}` : location.pathname);
@@ -177,6 +181,8 @@ $("filtros").addEventListener("change", (e) => {
     mostrar();
 });
 $("filtros").addEventListener("submit", (e) => e.preventDefault());
+$("q-buscar").value = params.get("q") || "";
+activarBusquedaRapida(mostrar);
 
 // ---------- Ordenar por cercanía (RF-32): pide la ubicación una sola vez ----------
 let miUbicacion = null;

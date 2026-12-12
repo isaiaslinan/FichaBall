@@ -738,6 +738,40 @@ document.addEventListener("click", (e) => {
     if (b) abrirAfiche(b.dataset.afiche, b.dataset.titulo || "");
 });
 
+// ---------- Búsqueda rápida (texto + botones de deporte) en Canchas, Retos y Eventos ----------
+const normalizarTexto = (t) => String(t ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+// true si todas las palabras buscadas aparecen en alguno de los campos (sin importar tildes ni mayúsculas)
+function coincideBusqueda(consulta, ...campos) {
+    const palabras = normalizarTexto(consulta).trim().split(/\s+/).filter(Boolean);
+    if (!palabras.length) return true;
+    const texto = normalizarTexto(campos.flat(Infinity).join(" "));
+    return palabras.every((p) => texto.includes(p));
+}
+
+// Conecta la barra y los botones con el selector de deporte de la página (#f-deporte)
+function activarBusquedaRapida(alBuscar) {
+    const caja = document.querySelector(".busqueda-rapida");
+    if (!caja) return;
+    const entrada = caja.querySelector("input[type=search]");
+    const selector = document.querySelector("#f-deporte");
+    const pintar = () => caja.querySelectorAll("[data-deporte]").forEach((b) => {
+        const activo = b.dataset.deporte === (selector?.value || "");
+        b.classList.toggle("activo", activo);
+        b.setAttribute("aria-pressed", activo);
+    });
+    caja.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-deporte]");
+        if (!b || !selector) return;
+        selector.value = b.dataset.deporte;
+        selector.dispatchEvent(new Event("change", { bubbles: true }));
+        pintar();
+    });
+    selector?.addEventListener("change", pintar);
+    entrada.addEventListener("input", alBuscar);
+    pintar();
+}
+
 // ---------- Cuentas (maqueta: se guardan en este navegador) ----------
 // En la versión real esto lo hace Supabase Auth, con contraseñas cifradas en el servidor (RNF-03).
 const EDAD_MINIMA = 18;            // RN-59
