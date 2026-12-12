@@ -26,3 +26,6 @@ document.getElementById("proximos-eventos").innerHTML = [...EVENTOS]
     .slice(0, 2)
     .map(tarjetaEvento)
     .join("");
+
+// Barra de búsqueda y botones de deporte de la portada (el texto se envía con el buscador)
+activarBusquedaRapida(() => {});
