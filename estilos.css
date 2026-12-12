@@ -1754,3 +1754,6 @@ html { transition: background-color .25s; }
 [data-tema="claro"] .duenos > p { color: rgba(255, 255, 255, .75); }
 [data-tema="claro"] .duenos .boton { background: #b6f23a; color: #10130a; }
 [data-tema="claro"] .duenos .boton:hover { background: #fff; color: #10130a; }
+
+/* Logo + botón de tema juntos en la cabecera */
+.cabecera-marca { display: flex; align-items: center; gap: 10px; }

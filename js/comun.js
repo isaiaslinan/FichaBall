@@ -753,8 +753,13 @@ function aplicarTema(tema) {
     });
 }
 (function ponerBotonTema() {
-    const acciones = document.querySelector(".cabecera-acciones");
-    if (acciones && !acciones.querySelector(".tema-boton")) {
+    // va al costado del logo FichaBall: se agrupan logo + botón para no mover el resto de la cabecera
+    const marca = document.querySelector(".cabecera > .marca");
+    if (marca && !document.querySelector(".cabecera .tema-boton")) {
+        const grupo = document.createElement("div");
+        grupo.className = "cabecera-marca";
+        marca.replaceWith(grupo);
+        grupo.append(marca);
         const boton = document.createElement("button");
         boton.type = "button";
         boton.className = "tema-boton";
@@ -763,7 +768,7 @@ function aplicarTema(tema) {
             Almacen.dispositivo.guardarTexto("fichaball_tema", nuevo);
             aplicarTema(nuevo);
         });
-        acciones.prepend(boton);
+        grupo.append(boton);
     }
     aplicarTema(Almacen.dispositivo.leerTexto("fichaball_tema") === "claro" ? "claro" : "oscuro");
 })();
