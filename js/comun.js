@@ -1252,8 +1252,9 @@ function abrirAcceso(modo) {
 // izquierda la apaga y la prende, y se recuerda en qué segundo iba al cambiar de página.
 (() => {
     const ARCHIVO = "musica/musicafondo.mp3";
-    const leer = (k) => Almacen.dispositivo.leerTexto(k);
-    const guardar = (k, v) => Almacen.dispositivo.guardarTexto(k, v);
+    // si la apagan, queda apagada solo mientras la pestaña siga abierta: en la próxima visita vuelve a sonar
+    const leer = (k) => Almacen.dispositivo.leerPestana(k);
+    const guardar = (k, v) => Almacen.dispositivo.guardarPestana(k, v);
     const audio = new Audio(ARCHIVO);
     audio.loop = true;
     audio.volume = 0.4;
@@ -1300,8 +1301,11 @@ function abrirAcceso(modo) {
             // bloqueada por el navegador: avanza en silencio y se activa con el primer toque, clic o tecla
             audio.muted = true;
             audio.play().catch(() => { /* ni en silencio: se activa con el primer gesto */ });
-            const eventos = ["pointerdown", "touchstart", "click", "keydown"];
-            const alPrimerToque = () => {
+            // solo estos gestos cuentan para el navegador como "la persona tocó la página"
+            const eventos = ["pointerup", "touchend", "click", "keydown"];
+            const alPrimerToque = (e) => {
+                // el botón de música se maneja solo (si no, el mismo toque la prendería y la apagaría)
+                if (boton.contains(e.target)) { eventos.forEach((n) => removeEventListener(n, alPrimerToque, true)); return; }
                 if (leer("fichaball_musica") === "no") return;
                 sonar().then((ok) => { if (ok) eventos.forEach((e) => removeEventListener(e, alPrimerToque, true)); });
             };
